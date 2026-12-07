@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { API_ROUTES } from '../../core/routes/api-routes';
-import { Resume } from './resume-response';
+import { Resume, ResumeTemplateId } from './resume-response';
 
 @Injectable({ providedIn: 'root' })
 export class ResumesClient {
@@ -49,5 +49,9 @@ export class ResumesClient {
 
   updateLocalization(id: string, value: string): Observable<void> {
     return this.http.put<void>(API_ROUTES.resumes.localization(id), { localization: value });
+  }
+
+  updateTemplate(id: string, value: ResumeTemplateId): Observable<void> {
+    return this.http.put<void>(API_ROUTES.resumes.template(id), { template: value });
   }
 }

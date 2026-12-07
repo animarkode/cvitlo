@@ -40,6 +40,7 @@ export const API_ROUTES = {
     summary: (id: string) => `${base}/resumes/${id}/summary`,
     hobbies: (id: string) => `${base}/resumes/${id}/hobbies`,
     localization: (id: string) => `${base}/resumes/${id}/localization`,
+    template: (id: string) => `${base}/resumes/${id}/template`,
     persons: subResource('persons'),
     skills: subResource('skills'),
     languages: subResource('languages'),

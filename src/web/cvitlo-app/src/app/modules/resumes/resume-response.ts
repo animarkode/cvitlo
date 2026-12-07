@@ -7,6 +7,8 @@ import { Link } from './builder/link/link-response';
 import { Course } from './builder/course/course-response';
 import { Project } from './builder/project/project-response';
 
+export type ResumeTemplateId = 'modern' | 'classic';
+
 export interface Resume {
   id: string;
   createdAt: string;
@@ -14,6 +16,7 @@ export interface Resume {
   title: string | null;
   summary: string;
   localization: string;
+  template: ResumeTemplateId;
   hobbies: string;
   experience: Experience[];
   educations: Education[];

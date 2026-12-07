@@ -22,6 +22,7 @@ function resume(overrides: Partial<Resume> = {}): Resume {
     title: null,
     summary: '',
     localization: 'en-us',
+    template: 'modern',
     hobbies: '',
     experience: [],
     educations: [],
@@ -942,5 +943,58 @@ describe('ResumesStore download', () => {
 
       expect(revokeSpy).toHaveBeenCalledTimes(1);
     });
+  });
+});
+
+describe('ResumesStore template', () => {
+  let store: ResumesStore;
+  let httpMock: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [ResumesStore, provideHttpClient(), provideHttpClientTesting()],
+    });
+    store = TestBed.inject(ResumesStore);
+    httpMock = TestBed.inject(HttpTestingController);
+    store.loadResume(RESUME_ID);
+    httpMock.expectOne(API_ROUTES.resumes.byId(RESUME_ID)).flush(resume());
+  });
+
+  it('updates the template optimistically and saves it', () => {
+    store.updateTemplate('classic');
+
+    expect(store.template()).toBe('classic');
+    const req = httpMock.expectOne(API_ROUTES.resumes.template(RESUME_ID));
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual({ template: 'classic' });
+    req.flush(null);
+    expect(store.template()).toBe('classic');
+    expect(store.saveStatus()).toBe('saved');
+  });
+
+  it('marks the preview as regenerating once the template changes', () => {
+    store.setPreviewEnabled(true);
+
+    store.updateTemplate('classic');
+
+    expect(store.previewStatus()).toBe('generating');
+    httpMock.expectOne(API_ROUTES.resumes.template(RESUME_ID)).flush(null);
+  });
+
+  it('reverts the template and reports the error when the save fails', () => {
+    store.updateTemplate('classic');
+
+    httpMock.expectOne(API_ROUTES.resumes.template(RESUME_ID))
+      .flush(null, { status: 500, statusText: 'Server Error' });
+
+    expect(store.template()).toBe('modern');
+    expect(store.error()).toBeTruthy();
+    expect(store.saveStatus()).toBe('error');
+  });
+
+  it('does not call the API when the template is unchanged', () => {
+    store.updateTemplate('modern');
+
+    httpMock.expectNone(API_ROUTES.resumes.template(RESUME_ID));
   });
 });

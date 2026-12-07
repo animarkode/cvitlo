@@ -46,4 +46,13 @@ describe('ResumesClient single-field updates', () => {
     expect(req.request.body).toEqual({ localization: 'en-us' });
     req.flush(null);
   });
+
+  it('updateTemplate PUTs the template to its resource', () => {
+    client.updateTemplate(id, 'classic').subscribe();
+
+    const req = httpMock.expectOne(API_ROUTES.resumes.template(id));
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual({ template: 'classic' });
+    req.flush(null);
+  });
 });

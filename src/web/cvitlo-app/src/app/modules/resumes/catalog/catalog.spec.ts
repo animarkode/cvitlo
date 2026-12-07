@@ -15,6 +15,7 @@ const mockResume: Resume = {
   title: null,
   summary: '',
   localization: 'en-us',
+  template: 'modern',
   hobbies: '',
   experience: [],
   educations: [],

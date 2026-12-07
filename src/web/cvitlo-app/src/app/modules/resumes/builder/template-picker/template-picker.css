@@ -1,0 +1,10 @@
+/* The radio is visually hidden, so its focus and checked states are drawn on the card. */
+.template-card:has(input:checked) {
+  border-color: var(--color-foreground);
+  box-shadow: 0 0 0 1px var(--color-foreground);
+}
+
+.template-card:has(input:focus-visible) {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}

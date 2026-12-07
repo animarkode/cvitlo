@@ -1,10 +1,10 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, Observable, of, Subject } from 'rxjs';
-import { catchError, map, switchMap } from 'rxjs/operators';
+import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { ResumesClient } from './resumes-client';
-import { Resume } from './resume-response';
+import { Resume, ResumeTemplateId } from './resume-response';
 import { Orderly } from './orderly';
 import { PersonClient } from './builder/person/person-client';
 import { Person } from './builder/person/person-response';
@@ -175,6 +175,7 @@ export class ResumesStore {
   readonly summary = computed(() => this.state()?.summary ?? '');
   readonly hobbies = computed(() => this.state()?.hobbies ?? '');
   readonly localization = computed(() => this.state()?.localization ?? '');
+  readonly template = computed(() => this.state()?.template ?? 'modern');
   readonly educations = computed(() => this.state()?.educations ?? []);
   readonly experiences = computed(() => this.state()?.experience ?? []);
   readonly skills = computed(() => this.state()?.skills ?? []);
@@ -704,6 +705,21 @@ export class ResumesStore {
       () => this.resumesClient.updateLocalization(resume.id, localization),
       () => undefined,
       'Failed to save localization.',
+    );
+  }
+
+  updateTemplate(template: ResumeTemplateId): void {
+    const resume = this.state();
+    if (!resume || resume.template === template) return;
+    const previous = resume.template;
+    this.state.update(r => r ? { ...r, template } : r);
+    // Revert only while the failed choice is still the shown one, so a later pick survives.
+    const revert = (): void => this.state.update(r => r && r.template === template ? { ...r, template: previous } : r);
+    this.queueImmediateSave(
+      'template',
+      () => this.resumesClient.updateTemplate(resume.id, template).pipe(tap({ error: revert })),
+      () => undefined,
+      'Failed to save template.',
     );
   }
 
