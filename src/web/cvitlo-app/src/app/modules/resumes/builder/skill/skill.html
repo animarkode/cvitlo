@@ -8,10 +8,16 @@
   (delete)="store.deleteSkill($event)"
   (itemDrop)="store.reorderSkills($event)">
   <ng-template let-item>
-    <form [formGroup]="getForm(item)" class="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-3 py-2">
-      <div
+    @let form = getForm(item);
+    <form [formGroup]="form" class="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-3 py-2">
+      <div class="contents"
         (focusin)="onTitleFocusIn(item)"
         (focusout)="onTitleFocusOut(item, $event)">
+        <cv-field
+          label="Category"
+          placeholder="e.g. Design tools"
+          [hint]="form.controls.category.invalid ? 'Category must be ' + categoryMaxLength + ' characters or fewer' : ''"
+          formControlName="category" />
         <cv-field label="Skill" placeholder="e.g. Figma" formControlName="name" />
       </div>
       <cv-select label="Level" placeholder="Select level" [options]="skillLevels" formControlName="level" />

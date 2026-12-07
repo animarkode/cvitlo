@@ -15,8 +15,8 @@ describe('Skill', () => {
   let store: Partial<ResumesStore>;
 
   const seed: SkillModel[] = [
-    { id: 's1', order: 0, name: 'Figma', level: 'Expert' },
-    { id: 's2', order: 1, name: 'TypeScript', level: 'Advanced' },
+    { id: 's1', order: 0, category: 'Design', name: 'Figma', level: 'Expert' },
+    { id: 's2', order: 1, category: null, name: 'TypeScript', level: 'Advanced' },
   ];
 
   beforeEach(async () => {
@@ -58,18 +58,41 @@ describe('Skill', () => {
     const form = fixture.componentInstance['getForm'](seed[0]);
     form.patchValue({ name: 'Product Design' });
 
-    expect(fixture.componentInstance['skillTitle'](seed[0])).toBe('Product Design');
+    expect(fixture.componentInstance['skillTitle'](seed[0])).toBe('Design · Product Design');
+  });
+
+  it('shows only the name when no category is set', () => {
+    expect(fixture.componentInstance['skillTitle'](seed[1])).toBe('TypeScript');
+  });
+
+  it('saves the category together with the name', () => {
+    const form = fixture.componentInstance['getForm'](seed[1]);
+    form.patchValue({ category: 'Languages' });
+
+    expect(store.updateSkill).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 's2', category: 'Languages', name: 'TypeScript' }),
+    );
+  });
+
+  it('does not save a category longer than 100 characters and explains why', () => {
+    const form = fixture.componentInstance['getForm'](seed[1]);
+    vi.mocked(store.updateSkill!).mockClear();
+    form.patchValue({ category: 'x'.repeat(101) });
+    fixture.detectChanges();
+
+    expect(store.updateSkill).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain('100 characters or fewer');
   });
 
   it('withholds "Untitled" while the title field is focused', () => {
     const item = seed[0];
     const form = fixture.componentInstance['getForm'](item);
-    form.patchValue({ name: 'Figma' });
+    form.patchValue({ category: 'Design', name: 'Figma' });
 
     fixture.componentInstance['onTitleFocusIn'](item);
-    form.patchValue({ name: '' });
+    form.patchValue({ category: '', name: '' });
 
-    expect(fixture.componentInstance['skillTitle'](item)).toBe('Figma');
+    expect(fixture.componentInstance['skillTitle'](item)).toBe('Design · Figma');
 
     const wrapper = document.createElement('div');
     const event = { currentTarget: wrapper, relatedTarget: null } as unknown as FocusEvent;
