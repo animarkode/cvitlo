@@ -6,8 +6,8 @@
     var textInfo = CultureInfo.CurrentCulture.TextInfo;
     const string dateIntervalFormat = "MMMM yyyy";
     const string dateOfBirthFormat = "dd.MM.yyyy";
-    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(Resume?.Localization ?? "en-us");
-    CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(Resume?.Localization ?? "en-us");
+    CultureInfo.CurrentUICulture = TemplateCulture.Resolve(Resume?.Localization);
+    CultureInfo.CurrentCulture = TemplateCulture.Resolve(Resume?.Localization);
     var person = Resume?.Person;
     var city = person?.City;
     var street = person?.Street;

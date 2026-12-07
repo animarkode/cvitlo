@@ -234,7 +234,7 @@ public class ModernTemplateTests
         System.Net.WebUtility.HtmlDecode(html).ShouldContain(heading);
     }
 
-    [Fact(Skip = "#153: unknown localization makes CultureInfo.GetCultureInfo throw CultureNotFoundException")]
+    [Fact]
     public async Task Render_UnknownLocalization_ShouldFallBackToEnglish()
     {
         var resume = new ResumeDocument

@@ -3,8 +3,8 @@
 @using Cvitlo.Documents.Application.Resources
 @using Cvitlo.Documents.PublicApi.Resumes
 @{
-    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(Resume?.Localization ?? "en-us");
-    CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(Resume?.Localization ?? "en-us");
+    CultureInfo.CurrentUICulture = TemplateCulture.Resolve(Resume?.Localization);
+    CultureInfo.CurrentCulture = TemplateCulture.Resolve(Resume?.Localization);
     var person = Resume?.Person;
     var fullName = JoinNonEmpty(" ", person?.Firstname, person?.Lastname);
     var contacts = BuildContacts();
