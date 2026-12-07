@@ -17,21 +17,21 @@ public class DocumentsModuleApiTests
         var api = scope.ServiceProvider.GetRequiredService<IDocumentsModuleApi>();
         var parameters = new Dictionary<string, object?>(StringComparer.Ordinal) { ["Resume"] = ResumeBuilder.Full() };
 
-        var html = await api.RenderToHtmlAsync<FirstTemplate>(parameters, TestContext.Current.CancellationToken);
+        var html = await api.RenderToHtmlAsync<ModernTemplate>(parameters, TestContext.Current.CancellationToken);
 
         html.ShouldContain("Ada");
     }
 
     [Fact]
-    public async Task TemplateVersion_FirstTemplate_ShouldReturnAssemblyModuleVersion()
+    public async Task TemplateVersion_ModernTemplate_ShouldReturnAssemblyModuleVersion()
     {
         await using var provider = new ServiceCollection().AddLogging().AddDocumentsModule().BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
         var api = scope.ServiceProvider.GetRequiredService<IDocumentsModuleApi>();
 
-        var version = api.TemplateVersion(ResumeTemplate.First);
+        var version = api.TemplateVersion(ResumeTemplates.Modern);
 
-        version.ShouldBe(typeof(FirstTemplate).Assembly.ManifestModule.ModuleVersionId.ToString());
+        version.ShouldBe(typeof(ModernTemplate).Assembly.ManifestModule.ModuleVersionId.ToString());
     }
 
     [Fact]
@@ -41,7 +41,18 @@ public class DocumentsModuleApiTests
         await using var scope = provider.CreateAsyncScope();
         var api = scope.ServiceProvider.GetRequiredService<IDocumentsModuleApi>();
 
-        Should.Throw<ArgumentOutOfRangeException>(() => api.TemplateVersion((ResumeTemplate)99));
+        Should.Throw<ArgumentOutOfRangeException>(() => api.TemplateVersion("nope"));
+    }
+
+    [Fact]
+    public async Task RenderResume_UnregisteredTemplate_ShouldThrowArgumentOutOfRange()
+    {
+        await using var provider = new ServiceCollection().AddLogging().AddDocumentsModule().BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var api = scope.ServiceProvider.GetRequiredService<IDocumentsModuleApi>();
+
+        await Should.ThrowAsync<ArgumentOutOfRangeException>(
+            () => api.RenderResumeAsync(ResumeBuilder.Full(), "nope", DocumentFormat.Pdf, TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -53,6 +64,6 @@ public class DocumentsModuleApiTests
         var parameters = new Dictionary<string, object?>(StringComparer.Ordinal) { ["Nope"] = 1 };
 
         await Should.ThrowAsync<InvalidOperationException>(
-            () => api.RenderToHtmlAsync<FirstTemplate>(parameters, TestContext.Current.CancellationToken));
+            () => api.RenderToHtmlAsync<ModernTemplate>(parameters, TestContext.Current.CancellationToken));
     }
 }

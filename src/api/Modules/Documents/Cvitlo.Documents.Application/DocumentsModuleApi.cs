@@ -1,31 +1,37 @@
 using Cvitlo.Documents.Application.Razor;
-using Cvitlo.Documents.Application.Templates;
+using Cvitlo.Documents.Application.Rendering;
 using Cvitlo.Documents.PublicApi;
 using Cvitlo.Documents.PublicApi.Resumes;
 using Microsoft.AspNetCore.Components;
 
 namespace Cvitlo.Documents.Application;
 
-public class DocumentsModuleApi(IRender render) : IDocumentsModuleApi
+internal sealed class DocumentsModuleApi(IRender render, IEnumerable<IResumeRenderer> registeredRenderers)
+    : IDocumentsModuleApi
 {
     // Every template is compiled into this assembly, so its build id changes whenever any template does.
     private static readonly string TemplatesBuild = typeof(DocumentsModuleApi).Assembly.ManifestModule.ModuleVersionId.ToString();
 
-    public async Task<Stream> RenderResumeToPdfAsync(
+    private readonly IReadOnlyList<IResumeRenderer> _renderers = registeredRenderers.ToList();
+
+    public async Task<Stream> RenderResumeAsync(
         ResumeDocument resume,
-        ResumeTemplate template,
+        string templateId,
+        DocumentFormat format,
         CancellationToken ct)
     {
-        var html = RenderResumeHtmlAsync(resume, template, ct);
+        var renderer = _renderers.FirstOrDefault(r =>
+            string.Equals(r.TemplateId, templateId, StringComparison.Ordinal) && r.Format == format)
+            ?? throw new ArgumentOutOfRangeException(nameof(templateId), templateId, $"No {format} renderer is registered for this template.");
 
-        return await render.ToPdfAsync(async () => await html, ct);
+        return await renderer.RenderAsync(resume, ct);
     }
 
-    public string TemplateVersion(ResumeTemplate template)
+    public string TemplateVersion(string templateId)
     {
-        if (!Enum.IsDefined(template))
+        if (!_renderers.Any(r => string.Equals(r.TemplateId, templateId, StringComparison.Ordinal)))
         {
-            throw new ArgumentOutOfRangeException(nameof(template), template, null);
+            throw new ArgumentOutOfRangeException(nameof(templateId), templateId, null);
         }
 
         return TemplatesBuild;
@@ -37,16 +43,5 @@ public class DocumentsModuleApi(IRender render) : IDocumentsModuleApi
         where TComponent : IComponent
     {
         return await render.RazorToHtmlAsync<TComponent>(parameters, ct);
-    }
-
-    private Task<string> RenderResumeHtmlAsync(ResumeDocument resume, ResumeTemplate template, CancellationToken ct)
-    {
-        var parameters = new Dictionary<string, object?>(StringComparer.Ordinal) { ["Resume"] = resume };
-
-        return template switch
-        {
-            ResumeTemplate.First => render.RazorToHtmlAsync<FirstTemplate>(parameters, ct),
-            _ => throw new ArgumentOutOfRangeException(nameof(template), template, null)
-        };
     }
 }

@@ -1,6 +1,6 @@
 namespace Cvitlo.Documents.PublicApi.Resumes;
 
-public enum ResumeTemplate
+public enum DocumentFormat
 {
-    First
+    Pdf
 }

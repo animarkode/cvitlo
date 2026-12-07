@@ -84,6 +84,11 @@ public class ResumesDbContext(DbContextOptions<ResumesDbContext> options) : DbCo
             .WithOne(x => x.Resume)
             .HasForeignKey(x => x.ResumeId);
 
+        ConfigureResumeProperties(entity);
+    }
+
+    private static void ConfigureResumeProperties(EntityTypeBuilder<Resume> entity)
+    {
         entity.Property(x => x.Title).HasMaxLength(OneLineStringMaxLength);
 
         entity
@@ -94,6 +99,12 @@ public class ResumesDbContext(DbContextOptions<ResumesDbContext> options) : DbCo
             .Property(x => x.Localization)
             .HasMaxLength(OneLineStringMaxLength)
             .HasDefaultValue(DefaultLocalization);
+
+        entity
+            .Property(x => x.Template)
+            .IsRequired()
+            .HasMaxLength(TemplateIdMaxLength)
+            .HasDefaultValue(DefaultTemplate);
 
         entity
             .Property(x => x.Hobbies)

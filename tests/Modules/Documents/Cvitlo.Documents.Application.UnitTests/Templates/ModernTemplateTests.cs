@@ -4,7 +4,7 @@ using Shouldly;
 
 namespace Cvitlo.Documents.Application.UnitTests.Templates;
 
-public class FirstTemplateTests
+public class ModernTemplateTests
 {
     private const string Separator = "white-space-pre\">, <";
 

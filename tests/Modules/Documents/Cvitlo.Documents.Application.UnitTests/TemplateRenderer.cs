@@ -21,7 +21,7 @@ internal static class TemplateRenderer
         await using var playwrightService = new PlaywrightService();
         var render = new Render(htmlRenderer, playwrightService);
 
-        return await render.RazorToHtmlAsync<FirstTemplate>(
+        return await render.RazorToHtmlAsync<ModernTemplate>(
             new Dictionary<string, object?>(StringComparer.Ordinal) { ["Resume"] = resume },
             TestContext.Current.CancellationToken);
     }

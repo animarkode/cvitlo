@@ -11,6 +11,7 @@ public static class ResumesMapper
             resume.CreatedAt,
             resume.Title,
             resume.Localization,
+            resume.Template,
             resume.Summary,
             resume.Hobbies,
             resume.Person?.ToResponse(),

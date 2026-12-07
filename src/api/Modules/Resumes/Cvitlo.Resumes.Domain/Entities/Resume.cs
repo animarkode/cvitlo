@@ -18,6 +18,8 @@ public class Resume
 
     public string? Hobbies { get; set; }
 
+    public string Template { get; set; } = string.Empty;
+
     public ICollection<Experience> Experiences { get; set; } = [];
 
     public ICollection<Education> Educations { get; set; } = [];

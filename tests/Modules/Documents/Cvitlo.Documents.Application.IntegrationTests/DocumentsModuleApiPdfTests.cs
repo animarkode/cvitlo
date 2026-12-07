@@ -24,7 +24,7 @@ public class DocumentsModuleApiPdfTests
             Person = new PersonDocument { Firstname = "Ada", Lastname = "Lovelace", JobTitle = "Analyst" }
         };
 
-        await using var pdf = await api.RenderResumeToPdfAsync(resume, ResumeTemplate.First, TestContext.Current.CancellationToken);
+        await using var pdf = await api.RenderResumeAsync(resume, ResumeTemplates.Modern, DocumentFormat.Pdf, TestContext.Current.CancellationToken);
 
         using var buffer = new MemoryStream();
         await pdf.CopyToAsync(buffer, TestContext.Current.CancellationToken);

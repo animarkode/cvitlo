@@ -5,6 +5,7 @@ public record ResumeResponse(
     DateTimeOffset CreatedAt,
     string? Title,
     string? Localization,
+    string Template,
     string? Summary,
     string? Hobbies,
     PersonResponse? Person,

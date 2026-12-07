@@ -11,4 +11,9 @@ public static class DbConstants
     public const int OneLineStringMaxLength = 100;
     public const int UriMaxLength = 2083;
     public const string DefaultLocalization = "en-us";
+
+    // Literal copy of ResumeTemplates.Modern: Infrastructure does not reference Documents, and a migration default must not move.
+    public const string DefaultTemplate = "modern";
+
+    public const int TemplateIdMaxLength = 50;
 }

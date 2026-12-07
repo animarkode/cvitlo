@@ -15,14 +15,14 @@ public class ResumeDocumentRenderTests
     private static readonly DateOnly End = new(2021, 3, 20);
 
     [Fact]
-    public async Task RenderFirstTemplate_FullDomainResume_ShouldRenderEveryMappedValue()
+    public async Task RenderModernTemplate_FullDomainResume_ShouldRenderEveryMappedValue()
     {
         await using var provider = new ServiceCollection().AddLogging().AddDocumentsModule().BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
         var api = scope.ServiceProvider.GetRequiredService<IDocumentsModuleApi>();
         var parameters = new Dictionary<string, object?>(StringComparer.Ordinal) { ["Resume"] = FullResume().ToDocument() };
 
-        var html = await api.RenderToHtmlAsync<FirstTemplate>(parameters, TestContext.Current.CancellationToken);
+        var html = await api.RenderToHtmlAsync<ModernTemplate>(parameters, TestContext.Current.CancellationToken);
 
         string[] expected =
         [
