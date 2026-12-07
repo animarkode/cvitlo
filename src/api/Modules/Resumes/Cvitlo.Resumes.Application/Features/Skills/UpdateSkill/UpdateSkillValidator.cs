@@ -12,6 +12,9 @@ public class UpdateSkillValidator : Validator<UpdateSkillRequest>
         RuleFor(x => x.Name)
             .MaximumLength(100).WithMessage("'Name' must not exceed 100 characters.");
 
+        RuleFor(x => x.Category)
+            .MaximumLength(100).WithMessage("'Category' must not exceed 100 characters.");
+
         RuleFor(x => x.Level)
             .Must(level => ValidLevels.Contains(level!, StringComparer.Ordinal))
             .WithMessage($"'Level' must be one of: {string.Join(", ", ValidLevels)}.")

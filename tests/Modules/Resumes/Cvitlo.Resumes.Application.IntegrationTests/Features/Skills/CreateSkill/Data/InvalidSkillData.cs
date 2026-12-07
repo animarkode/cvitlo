@@ -21,6 +21,10 @@ public class InvalidSkillData : IEnumerable<TheoryDataRow<CreateSkillRequest, st
         yield return new TheoryDataRow<CreateSkillRequest, string>(
             baseRequest with { Name = new string('a', 101) },
             "name");
+
+        yield return new TheoryDataRow<CreateSkillRequest, string>(
+            baseRequest with { Category = new string('a', 101) },
+            "category");
     }
 
     IEnumerator IEnumerable.GetEnumerator()

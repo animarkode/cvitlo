@@ -8,6 +8,7 @@ public static class UpdateSkillMapper
             request.Id,
             request.ResumeId,
             request.Name,
-            request.Level);
+            request.Level,
+            request.Category);
     }
 }

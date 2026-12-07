@@ -14,6 +14,7 @@ public class CreateSkillRequestFaker : Faker<CreateSkillRequest>
         CustomInstantiator(f => new CreateSkillRequest(
             resumeId,
             f.Hacker.IngVerb() + " " + f.Hacker.Noun(),
-            f.PickRandom("Beginner", "Intermediate", "Advanced", "Expert")));
+            f.PickRandom("Beginner", "Intermediate", "Advanced", "Expert"),
+            f.PickRandom("Programming", "Databases", "Tools")));
     }
 }

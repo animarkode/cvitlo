@@ -5,4 +5,5 @@ public record GetSkillResponse(
     Guid ResumeId,
     string? Name,
     string? Level,
+    string? Category,
     int Order);

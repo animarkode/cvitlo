@@ -4,4 +4,5 @@ public record UpdateSkillRequest(
     Guid Id,
     Guid ResumeId,
     string? Name,
-    string? Level);
+    string? Level,
+    string? Category);

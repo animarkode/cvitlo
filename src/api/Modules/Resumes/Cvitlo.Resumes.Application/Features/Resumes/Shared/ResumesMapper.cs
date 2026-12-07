@@ -64,7 +64,7 @@ public static class ResumesMapper
 
     public static SkillResponse ToResponse(this Skill skill)
     {
-        return new SkillResponse(skill.Id, skill.Name, skill.Level, skill.Order);
+        return new SkillResponse(skill.Id, skill.Name, skill.Level, skill.Category, skill.Order);
     }
 
     public static LanguageResponse ToResponse(this Language language)

@@ -14,6 +14,7 @@ public static class GetAllSkillsMapper
             skill.ResumeId,
             skill.Name,
             skill.Level,
+            skill.Category,
             skill.Order);
     }
 }

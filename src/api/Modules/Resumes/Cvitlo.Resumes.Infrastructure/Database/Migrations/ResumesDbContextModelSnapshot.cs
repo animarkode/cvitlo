@@ -368,14 +368,14 @@ namespace Cvitlo.Resumes.Infrastructure.Database.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("resume_id");
 
-                    b.Property<string>("Role")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("role");
-
                     b.Property<DateOnly?>("StartDate")
                         .HasColumnType("date")
                         .HasColumnName("start_date");
+
+                    b.Property<string>("Tagline")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("role");
 
                     b.Property<string>("Url")
                         .HasMaxLength(2083)
@@ -443,6 +443,11 @@ namespace Cvitlo.Resumes.Infrastructure.Database.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
+
+                    b.Property<string>("Category")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("category");
 
                     b.Property<string>("Level")
                         .HasMaxLength(100)
