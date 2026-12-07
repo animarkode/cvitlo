@@ -35,6 +35,19 @@ public class DocumentsModuleApiTests
     }
 
     [Fact]
+    public async Task TemplateVersion_EveryKnownTemplate_ShouldResolveARenderer()
+    {
+        await using var provider = new ServiceCollection().AddLogging().AddDocumentsModule().BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var api = scope.ServiceProvider.GetRequiredService<IDocumentsModuleApi>();
+
+        foreach (var templateId in ResumeTemplates.All)
+        {
+            Should.NotThrow(() => api.TemplateVersion(templateId), $"'{templateId}' has no registered renderer");
+        }
+    }
+
+    [Fact]
     public async Task TemplateVersion_UnknownTemplate_ShouldThrowArgumentOutOfRange()
     {
         await using var provider = new ServiceCollection().AddLogging().AddDocumentsModule().BuildServiceProvider();

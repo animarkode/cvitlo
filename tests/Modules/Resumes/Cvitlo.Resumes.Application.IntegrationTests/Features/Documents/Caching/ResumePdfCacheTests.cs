@@ -175,7 +175,7 @@ public class ResumePdfCacheTests(WebApp app) : TestBase
         {
             await scope.ServiceProvider.GetRequiredService<ResumesDbContext>().Resumes
                 .Where(r => r.Id == resume.Id)
-                .ExecuteUpdateAsync(s => s.SetProperty(r => r.Template, "other"), ct);
+                .ExecuteUpdateAsync(s => s.SetProperty(r => r.Template, ResumeTemplates.Classic), ct);
         }
 
         var secondResponse = await app.Client
@@ -184,7 +184,30 @@ public class ResumePdfCacheTests(WebApp app) : TestBase
 
         secondResponse.StatusCode.ShouldBe(HttpStatusCode.OK);
         AssertRenderCount(1, ResumeTemplates.Modern);
-        AssertRenderCount(1, "other");
+        AssertRenderCount(1, ResumeTemplates.Classic);
+    }
+
+    [Fact]
+    public async Task DownloadDocument_StoredUnknownTemplate_ShouldRenderTheDefault()
+    {
+        app.Services.GetRequiredService<IDocumentsModuleApi>().ClearReceivedCalls();
+        var ct = TestContext.Current.CancellationToken;
+        var accessToken = await ResumesTestHelper.SignInAsFirstUserAsync(app, ct);
+        var resume = await ResumesTestHelper.CreateResumeAsync(app.Client, accessToken, ct: ct);
+
+        await using (var scope = app.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<ResumesDbContext>().Resumes
+                .Where(r => r.Id == resume.Id)
+                .ExecuteUpdateAsync(s => s.SetProperty(r => r.Template, "retired"), ct);
+        }
+
+        var response = await app.Client
+            .WithAuthToken(accessToken)
+            .GETAsync<DownloadDocumentEndpoint, DocumentRequest>(new DocumentRequest(resume.Id));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        AssertRenderCount(1, ResumeTemplates.Default);
     }
 
     private void AssertRenderCount(int expectedCount, string templateId = ResumeTemplates.Modern)

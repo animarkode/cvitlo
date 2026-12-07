@@ -34,6 +34,9 @@ public class ResumePdfCache(
             return Error.NotFound("Resume.NotFound", $"Resume with id '{resumeId}' was not found");
         }
 
+        // A row can outlive its template's renderer; render it with the default instead of failing.
+        templateId = ResumeTemplates.IsKnown(templateId) ? templateId : ResumeTemplates.Default;
+
         var pdf = await cache.GetOrCreateAsync(
             ResumesCacheKeys.Pdf(userId, resumeId, templateId, documentsModuleApi.TemplateVersion(templateId)),
             async cacheCt =>
