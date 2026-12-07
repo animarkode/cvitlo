@@ -20,6 +20,7 @@ export class CvField implements ControlValueAccessor {
   readonly placeholder = input('');
   readonly autocomplete = input('off');
   readonly hint = input('');
+  readonly maxLength = input<number | null>(null);
 
   protected readonly value = signal('');
   protected readonly focused = signal(false);

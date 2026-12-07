@@ -74,14 +74,11 @@ describe('Skill', () => {
     );
   });
 
-  it('does not save a category longer than 100 characters and explains why', () => {
-    const form = fixture.componentInstance['getForm'](seed[1]);
-    vi.mocked(store.updateSkill!).mockClear();
-    form.patchValue({ category: 'x'.repeat(101) });
-    fixture.detectChanges();
+  it('caps the category input at 100 characters', () => {
+    const inputs = Array.from(fixture.nativeElement.querySelectorAll('input')) as HTMLInputElement[];
+    const capped = inputs.filter(input => input.getAttribute('maxlength') === '100');
 
-    expect(store.updateSkill).not.toHaveBeenCalled();
-    expect(fixture.nativeElement.textContent).toContain('100 characters or fewer');
+    expect(capped.length).toBe(seed.length);
   });
 
   it('withholds "Untitled" while the title field is focused', () => {

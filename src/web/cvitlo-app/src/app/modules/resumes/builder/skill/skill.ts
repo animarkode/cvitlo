@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ResumesStore } from '../../resumes-store';
 import { Skill as SkillModel } from './skill-response';
@@ -44,11 +44,7 @@ export class Skill {
       const form = this.buildForm(item);
       form.valueChanges
         .pipe(takeUntilDestroyed(this.destroyRef))
-        .subscribe(v => {
-          if (form.valid) {
-            this.store.updateSkill({ id: item.id, ...(v as UpdateSkillRequest) });
-          }
-        });
+        .subscribe(v => this.store.updateSkill({ id: item.id, ...(v as UpdateSkillRequest) }));
       this.titles.register(item.id, form, ['category', 'name'], categoryAndName);
       this.formMap.set(item.id, form);
     }
@@ -65,7 +61,7 @@ export class Skill {
 
   private buildForm(item: SkillModel) {
     return this.fb.group({
-      category: [item.category ?? '', Validators.maxLength(CATEGORY_MAX_LENGTH)],
+      category: [item.category ?? ''],
       name: [item.name ?? ''],
       level: [item.level ?? ''],
     });

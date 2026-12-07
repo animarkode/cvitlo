@@ -16,7 +16,7 @@
         <cv-field
           label="Category"
           placeholder="e.g. Design tools"
-          [hint]="form.controls.category.invalid ? 'Category must be ' + categoryMaxLength + ' characters or fewer' : ''"
+          [maxLength]="categoryMaxLength"
           formControlName="category" />
         <cv-field label="Skill" placeholder="e.g. Figma" formControlName="name" />
       </div>
