@@ -4,7 +4,7 @@ namespace Cvitlo.Documents.Application.Razor.Extensions;
 
 public static class SkillGrouping
 {
-    /// <summary>Groups skills by trimmed category in first-appearance order; the uncategorized group comes last with a null category.</summary>
+    // Category matching ignores case and surrounding whitespace; the uncategorized group comes last with a null category.
     public static IReadOnlyList<SkillGroup> GroupByCategory(this IEnumerable<SkillDocument> skills)
     {
         var named = new List<(string Category, List<string> Names)>();
