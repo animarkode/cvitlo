@@ -110,5 +110,29 @@ namespace Cvitlo.Documents.Application.Resources {
                 return ResourceManager.GetString("DrivingLicense", resourceCulture);
             }
         }
+        
+        public static string TechnicalSkillsAndProjects {
+            get {
+                return ResourceManager.GetString("TechnicalSkillsAndProjects", resourceCulture);
+            }
+        }
+        
+        public static string Certifications {
+            get {
+                return ResourceManager.GetString("Certifications", resourceCulture);
+            }
+        }
+        
+        public static string OtherSkills {
+            get {
+                return ResourceManager.GetString("OtherSkills", resourceCulture);
+            }
+        }
+        
+        public static string Present {
+            get {
+                return ResourceManager.GetString("Present", resourceCulture);
+            }
+        }
     }
 }

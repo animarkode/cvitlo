@@ -10,8 +10,11 @@ namespace Cvitlo.Documents.Application.IntegrationTests;
 // Needs the Playwright Chromium shell: pwsh <output>/playwright.ps1 install --only-shell
 public class DocumentsModuleApiPdfTests
 {
-    [Fact]
-    public async Task RenderResumeToPdf_RealBrowser_ShouldReturnPdfDocument()
+    public static TheoryData<string> TemplateIds => new(ResumeTemplates.All);
+
+    [Theory]
+    [MemberData(nameof(TemplateIds))]
+    public async Task RenderResumeToPdf_RealBrowser_ShouldReturnPdfDocument(string templateId)
     {
         await using var provider = new ServiceCollection().AddLogging().AddDocumentsModule().BuildServiceProvider();
         await provider.GetRequiredService<PlaywrightService>().InitBrowserAsync();
@@ -24,7 +27,7 @@ public class DocumentsModuleApiPdfTests
             Person = new PersonDocument { Firstname = "Ada", Lastname = "Lovelace", JobTitle = "Analyst" }
         };
 
-        await using var pdf = await api.RenderResumeAsync(resume, ResumeTemplates.Modern, DocumentFormat.Pdf, TestContext.Current.CancellationToken);
+        await using var pdf = await api.RenderResumeAsync(resume, templateId, DocumentFormat.Pdf, TestContext.Current.CancellationToken);
 
         using var buffer = new MemoryStream();
         await pdf.CopyToAsync(buffer, TestContext.Current.CancellationToken);

@@ -1,0 +1,416 @@
+@using System.Globalization
+@using Cvitlo.Documents.Application.Razor.Extensions
+@using Cvitlo.Documents.Application.Resources
+@using Cvitlo.Documents.PublicApi.Resumes
+@{
+    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(Resume?.Localization ?? "en-us");
+    CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(Resume?.Localization ?? "en-us");
+    var person = Resume?.Person;
+    var fullName = JoinNonEmpty(" ", person?.Firstname, person?.Lastname);
+    var contacts = BuildContacts();
+    var details = BuildDetails();
+    var skillGroups = (Resume?.Skills ?? []).GroupByCategory();
+    var hasSkillsAndProjects = skillGroups.Count > 0 || Resume?.Projects.Count > 0;
+}
+
+<style>
+    @@page {
+        size: A4 portrait;
+        margin: 0.5in;
+    }
+
+    body {
+        font-family: "Liberation Serif", "Times New Roman", Times, serif;
+        font-size: 10.5pt;
+        line-height: 1.15;
+        color: #000;
+        margin: 0;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .header {
+        text-align: center;
+    }
+
+    .full-name {
+        font-size: 20pt;
+        font-weight: bold;
+        line-height: 1.1;
+    }
+
+    .contacts {
+        margin-top: 1pt;
+    }
+
+    .summary {
+        margin-top: 6pt;
+    }
+
+    .section {
+        margin-top: 9pt;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 12pt;
+        font-weight: bold;
+        margin: 0 0 2pt;
+        break-after: avoid;
+    }
+
+    .entry {
+        margin-top: 8pt;
+    }
+
+    .entry:first-of-type {
+        margin-top: 0;
+    }
+
+    .entry-head {
+        break-inside: avoid;
+        break-after: avoid;
+    }
+
+    .line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12pt;
+    }
+
+    .org {
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .role, .period {
+        font-style: italic;
+    }
+
+    .place, .period {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .rich p {
+        margin: 0;
+    }
+
+    .rich ul, .rich ol {
+        margin: 0;
+        padding-left: 0.3in;
+    }
+
+    .rich li {
+        margin: 0;
+        break-inside: avoid;
+    }
+
+    .skill-line {
+        margin: 0;
+    }
+
+    .skills {
+        margin-bottom: 6pt;
+    }
+
+    .languages > span {
+        margin-right: 0.25in;
+    }
+
+    .label {
+        font-weight: bold;
+    }
+</style>
+
+<div class="header">
+    <div class="full-name">@fullName</div>
+    @if (!string.IsNullOrWhiteSpace(person?.JobTitle))
+    {
+        <div class="job-title">@person.JobTitle</div>
+    }
+    @if (contacts.Count > 0)
+    {
+        <div class="contacts">@Joined(contacts)</div>
+    }
+    @if (details.Count > 0)
+    {
+        <div class="details">@Joined(details)</div>
+    }
+</div>
+
+@if (HasText(Resume?.Summary))
+{
+    <div class="summary rich">@((MarkupString)Resume!.Summary!.Sanitize())</div>
+}
+
+@if (Resume?.Educations.Count > 0)
+{
+    <div class="section">
+        <div class="section-title">@TemplateStrings.Education</div>
+        @foreach (var education in Resume.Educations)
+        {
+            @Entry(education.School, education.City, education.Degree, null, education.StartDate, education.EndDate, education.Description)
+        }
+    </div>
+}
+
+@if (hasSkillsAndProjects)
+{
+    <div class="section">
+        <div class="section-title">@TemplateStrings.TechnicalSkillsAndProjects</div>
+        @if (skillGroups.Count > 0)
+        {
+            <div class="skills">
+                @foreach (var group in skillGroups)
+                {
+                    <p class="skill-line">
+                        @if (group.Category is not null)
+                        {
+                            <span class="label">@group.Category: </span>
+                        }
+                        else if (skillGroups.Count > 1)
+                        {
+                            <span class="label">@TemplateStrings.OtherSkills: </span>
+                        }
+                        @string.Join(", ", group.Names)
+                    </p>
+                }
+            </div>
+        }
+        @foreach (var project in Resume?.Projects ?? [])
+        {
+            @Entry(project.Name, null, project.Tagline, project.Url, project.StartDate, project.EndDate, project.Description)
+        }
+    </div>
+}
+
+@if (Resume?.Experiences.Count > 0)
+{
+    <div class="section">
+        <div class="section-title">@TemplateStrings.EmploymentHistory</div>
+        @foreach (var experience in Resume.Experiences)
+        {
+            @Entry(experience.Employer, experience.City, experience.JobTitle, null, experience.StartDate, experience.EndDate, experience.Description)
+        }
+    </div>
+}
+
+@if (Resume?.Courses.Count > 0)
+{
+    <div class="section">
+        <div class="section-title">@TemplateStrings.Certifications</div>
+        @foreach (var course in Resume.Courses)
+        {
+            @Entry(course.School, null, course.Name, null, course.StartDate, course.EndDate, course.Description)
+        }
+    </div>
+}
+
+@if (Resume?.Languages.Count > 0)
+{
+    <div class="section">
+        <div class="section-title">@TemplateStrings.Languages</div>
+        <div class="languages">
+            @foreach (var language in Resume.Languages)
+            {
+                <span>
+                    <span class="label">@language.Name@(HasText(language.Level) ? ": " : "")</span>@language.Level
+                </span>
+            }
+        </div>
+    </div>
+}
+
+@if (HasText(Resume?.Hobbies))
+{
+    <div class="section">
+        <div class="section-title">@TemplateStrings.Hobbies</div>
+        <div class="rich">@((MarkupString)Resume!.Hobbies!.Sanitize())</div>
+    </div>
+}
+
+@code {
+
+    [Parameter]
+    public ResumeDocument? Resume { get; set; }
+
+    private static bool HasText(string? value)
+    {
+        return !string.IsNullOrWhiteSpace(value);
+    }
+
+    private static string JoinNonEmpty(string separator, params string?[] parts)
+    {
+        return string.Join(separator, parts.Where(HasText).Select(p => p!.Trim()));
+    }
+
+    private static bool IsHttpUrl(string? value)
+    {
+        return Uri.TryCreate(value, UriKind.Absolute, out var uri) &&
+               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+    }
+
+    private static string DisplayUrl(string url)
+    {
+        return Uri.TryCreate(url, UriKind.Absolute, out var uri) && IsHttpUrl(url)
+            ? (uri.Host + uri.PathAndQuery).TrimEnd('/')
+            : url;
+    }
+
+    private static string FormatMonth(DateOnly date)
+    {
+        return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(date.ToString("MMM yyyy"));
+    }
+
+    private static string FormatPeriod(DateOnly? start, DateOnly? end)
+    {
+        return (start, end) switch
+        {
+            (null, null) => string.Empty,
+            (not null, null) => $"{FormatMonth(start.Value)} – {TemplateStrings.Present}",
+            (null, not null) => FormatMonth(end.Value),
+            _ => $"{FormatMonth(start.Value)} – {FormatMonth(end.Value)}"
+        };
+    }
+
+    private List<RenderFragment> BuildContacts()
+    {
+        var person = Resume?.Person;
+        var location = JoinNonEmpty(", ", person?.Street, person?.PostCode, person?.City, person?.Country);
+        var items = new List<RenderFragment>();
+
+        if (HasText(location))
+        {
+            items.Add(@<span>@location</span>);
+        }
+
+        var email = person?.Email?.Trim();
+        if (HasText(email))
+        {
+            items.Add(@<span>@email</span>);
+        }
+
+        var phone = person?.Phone?.Trim();
+        if (HasText(phone))
+        {
+            items.Add(@<span>@phone</span>);
+        }
+
+        foreach (var link in Resume?.Links ?? [])
+        {
+            var label = HasText(link.Label) ? link.Label!.Trim() : link.Uri?.Trim();
+            if (!HasText(label))
+            {
+                continue;
+            }
+
+            items.Add(IsHttpUrl(link.Uri) ? @<a href="@link.Uri">@label</a> : @<span>@label</span>);
+        }
+
+        return items;
+    }
+
+    private List<RenderFragment> BuildDetails()
+    {
+        var person = Resume?.Person;
+        var items = new List<RenderFragment>();
+
+        if (person?.DateOfBirth is not null)
+        {
+            var born = person.DateOfBirth.Value.ToString("dd.MM.yyyy");
+            items.Add(@<span><span class="label">@TemplateStrings.DateOfBirth:</span> @born</span>);
+        }
+
+        var nationality = person?.Nationality?.Trim();
+        if (HasText(nationality))
+        {
+            items.Add(@<span><span class="label">@TemplateStrings.Nationality:</span> @nationality</span>);
+        }
+
+        var license = person?.DrivingLicense?.Trim();
+        if (HasText(license))
+        {
+            items.Add(@<span><span class="label">@TemplateStrings.DrivingLicense:</span> @license</span>);
+        }
+
+        return items;
+    }
+
+    private static RenderFragment Joined(List<RenderFragment> items)
+    {
+        return builder =>
+        {
+            for (var i = 0; i < items.Count; i++)
+            {
+                if (i > 0)
+                {
+                    builder.AddContent(0, " • ");
+                }
+
+                builder.AddContent(1, items[i]);
+            }
+        };
+    }
+
+    private static RenderFragment Entry(
+        string? org,
+        string? place,
+        string? role,
+        string? url,
+        DateOnly? start,
+        DateOnly? end,
+        string? description)
+    {
+        var period = FormatPeriod(start, end);
+        var hasUrl = HasText(url);
+        var hasRole = HasText(role);
+
+        return @<div class="entry">
+            <div class="entry-head">
+                @if (HasText(org) || HasText(place))
+                {
+                    <div class="line">
+                        <span class="org">@org?.Trim()</span>
+                        <span class="place">@place?.Trim()</span>
+                    </div>
+                }
+                @if (hasRole || hasUrl || period.Length > 0)
+                {
+                    <div class="line">
+                        <span class="role">
+                            @if (hasRole)
+                            {
+                                @role!.Trim()
+                            }
+                            @if (hasRole && hasUrl)
+                            {
+                                <text> — </text>
+                            }
+                            @if (hasUrl)
+                            {
+                                if (IsHttpUrl(url))
+                                {
+                                    <a href="@url">@DisplayUrl(url!.Trim())</a>
+                                }
+                                else
+                                {
+                                    @url!.Trim()
+                                }
+                            }
+                        </span>
+                        <span class="period">@period</span>
+                    </div>
+                }
+            </div>
+            @if (HasText(description))
+            {
+                <div class="rich">@((MarkupString)description!.Sanitize())</div>
+            }
+        </div>;
+    }
+
+}

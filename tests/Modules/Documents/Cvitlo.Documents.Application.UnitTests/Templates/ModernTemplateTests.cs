@@ -296,6 +296,26 @@ public class ModernTemplateTests
         CountOccurrences(html, "<strong>x</strong>").ShouldBe(3);
     }
 
+    [Fact]
+    public async Task Render_Skills_ShouldShowCategoryHeadingsInOrder()
+    {
+        var resume = new ResumeDocument
+        {
+            Localization = "en-us",
+            Skills =
+            [
+                new SkillDocument { Name = "Docker" },
+                new SkillDocument { Name = "C#", Category = "Programming" },
+                new SkillDocument { Name = "SQL", Category = "Programming" }
+            ]
+        };
+
+        var html = await TemplateRenderer.RenderAsync(resume);
+
+        CountOccurrences(html, "class=\"skill-category\"").ShouldBe(1);
+        html.IndexOf("Programming", StringComparison.Ordinal).ShouldBeLessThan(html.IndexOf("Docker", StringComparison.Ordinal));
+    }
+
     private static async Task<string> RenderProjectUrlAsync(string url)
     {
         var resume = new ResumeDocument

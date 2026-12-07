@@ -24,8 +24,10 @@ public class UpdateTemplateTests(WebApp app) : TestBase
         httpResponse.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
 
-    [Fact]
-    public async Task UpdateTemplate_KnownTemplate_ShouldStoreIt()
+    [Theory]
+    [InlineData(ResumeTemplates.Modern)]
+    [InlineData(ResumeTemplates.Classic)]
+    public async Task UpdateTemplate_KnownTemplate_ShouldStoreIt(string template)
     {
         var ct = TestContext.Current.CancellationToken;
         var accessToken = await ResumesTestHelper.SignInAsFirstUserAsync(app, ct);
@@ -34,7 +36,7 @@ public class UpdateTemplateTests(WebApp app) : TestBase
         var updateResponse = await app.Client
             .WithAuthToken(accessToken)
             .PUTAsync<UpdateTemplateEndpoint, UpdateTemplateRequest>(
-                new UpdateTemplateRequest(resume.Id, ResumeTemplates.Modern));
+                new UpdateTemplateRequest(resume.Id, template));
 
         updateResponse.StatusCode.ShouldBe(HttpStatusCode.NoContent);
 
@@ -42,7 +44,7 @@ public class UpdateTemplateTests(WebApp app) : TestBase
             .WithAuthToken(accessToken)
             .GETAsync<GetResumeEndpoint, GetResumeRequest, ResumeResponse>(new GetResumeRequest(resume.Id));
 
-        stored.Template.ShouldBe(ResumeTemplates.Modern);
+        stored.Template.ShouldBe(template);
     }
 
     [Fact]

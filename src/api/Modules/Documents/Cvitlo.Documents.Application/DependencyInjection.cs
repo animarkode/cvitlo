@@ -23,6 +23,7 @@ public static class DependencyInjection
             sp.GetServices<IResumeRenderer>()));
 
         services.AddPdfResumeRenderer<ModernTemplate>(ResumeTemplates.Modern);
+        services.AddPdfResumeRenderer<ClassicTemplate>(ResumeTemplates.Classic);
 
         return services;
     }

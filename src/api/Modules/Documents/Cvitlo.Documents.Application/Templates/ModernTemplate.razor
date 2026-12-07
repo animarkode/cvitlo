@@ -162,6 +162,11 @@
         margin-bottom: var(--title-margin-bottom);
     }
 
+    .skill-category {
+        font-weight: bold;
+        margin-top: 0.06in;
+    }
+
     .section-left {
         margin-bottom: var(--section-margin-bottom);
     }
@@ -317,9 +322,16 @@
         {
             <div class="section-left">
                 <div class="title-left">@TemplateStrings.Skills</div>
-                @foreach (var skill in Resume.Skills)
+                @foreach (var group in Resume.Skills.GroupByCategory())
                 {
-                    <div class="title-left-val">@skill.Name</div>
+                    @if (group.Category is not null)
+                    {
+                        <div class="skill-category">@group.Category</div>
+                    }
+                    @foreach (var name in group.Names)
+                    {
+                        <div class="title-left-val">@name</div>
+                    }
                 }
             </div>
         }
