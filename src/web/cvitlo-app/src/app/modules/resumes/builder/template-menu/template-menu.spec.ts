@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
-import { LUCIDE_ICONS, LucideIconProvider, LayoutTemplate, CircleCheck } from 'lucide-angular';
+import { LUCIDE_ICONS, LucideIconProvider, Palette, CircleCheck } from 'lucide-angular';
 import { TemplateMenu } from './template-menu';
 import { ResumesStore } from '../../resumes-store';
 import { ResumeTemplateId } from '../../../../shared/utils/resume-templates';
@@ -20,7 +20,7 @@ describe('TemplateMenu', () => {
       imports: [TemplateMenu],
       providers: [
         { provide: ResumesStore, useValue: { ...mockResumesStore(), template, updateTemplate } },
-        { provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider({ LayoutTemplate, CircleCheck }) },
+        { provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider({ Palette, CircleCheck }) },
       ],
     }).compileComponents();
 

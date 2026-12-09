@@ -34,7 +34,7 @@ import {
   ArrowLeft,
   Check,
   CircleCheck,
-  LayoutTemplate,
+  Palette,
   CircleAlert,
   Download,
   Eye,
@@ -64,7 +64,7 @@ import { APP_ROUTES } from '../../../core/routes/app-routes';
       useValue: new LucideIconProvider({
         User, FileText, Briefcase, GraduationCap, Zap, Globe,
         Link2, BookOpen, Heart, ChevronLeft, ChevronRight, ChevronsUpDown, ChevronsDownUp,
-        ArrowLeft, Check, CircleCheck, CircleAlert, Download, Eye, Pencil, Menu, LayoutTemplate,
+        ArrowLeft, Check, CircleCheck, CircleAlert, Download, Eye, Pencil, Menu, Palette,
       }),
     },
   ],

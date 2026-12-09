@@ -3,7 +3,7 @@ import { signal } from '@angular/core';
 import {
   LUCIDE_ICONS,
   LucideIconProvider,
-  LayoutTemplate,
+  Palette,
   Check,
   CircleAlert,
   CircleCheck,
@@ -54,7 +54,7 @@ describe('BuilderActions', () => {
         {
           provide: LUCIDE_ICONS,
           multi: true,
-          useValue: new LucideIconProvider({ Check, CircleAlert, CircleCheck, Download, Globe, LayoutTemplate }),
+          useValue: new LucideIconProvider({ Check, CircleAlert, CircleCheck, Download, Globe, Palette }),
         },
       ],
     }).compileComponents();

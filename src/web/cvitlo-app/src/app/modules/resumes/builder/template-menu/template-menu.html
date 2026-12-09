@@ -6,11 +6,11 @@
   [attr.aria-expanded]="open()"
   [attr.aria-label]="triggerLabel()"
   [title]="triggerLabel()"
-  class="flex size-9 max-md:size-11 items-center justify-center bg-muted text-foreground ring-1 ring-inset ring-line cursor-pointer transition-[border-radius] duration-200 ease-out hover:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  class="flex size-9 max-md:size-11 items-center justify-center bg-brand-yellow text-gray-900 cursor-pointer transition-[border-radius] duration-200 ease-out hover:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
   [class.rounded-full]="!open()"
   [class.rounded-xl]="open()"
   (click)="toggle()">
-  <lucide-icon name="layout-template" [size]="18" [strokeWidth]="2" aria-hidden="true" />
+  <lucide-icon name="palette" [size]="20" [strokeWidth]="2" aria-hidden="true" />
 </button>
 
 <ul
