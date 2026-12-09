@@ -20,16 +20,25 @@
       </div>
 
       @if (resumes().length === 0) {
-        <div class="flex flex-col items-center gap-4 py-20 text-center">
-          <p class="text-base text-muted-foreground">You have no resumes yet.</p>
-          <button
-            type="button"
-            cv-button variant="primary" size="md"
-            (click)="createResume()">
-            <lucide-icon name="badge-plus" [size]="16" [strokeWidth]="2" aria-hidden="true" />
-            Create your first resume
-          </button>
-        </div>
+        <section class="flex flex-col items-center gap-6 py-10 text-center" aria-labelledby="first-resume-heading">
+          <div>
+            <h2 id="first-resume-heading" class="font-serif text-xl font-bold text-foreground">Pick a template for your first resume</h2>
+            <p class="mt-2 text-base text-muted-foreground">You can switch it any time from the preview.</p>
+          </div>
+          <div class="grid w-full max-w-2xl grid-cols-1 gap-4 text-left sm:grid-cols-2">
+            @for (template of templates; track template.id) {
+              <button
+                type="button"
+                data-testid="create-with-template"
+                class="group cursor-pointer rounded-xl text-left disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                [attr.aria-label]="'Create a resume with the ' + template.name + ' template'"
+                [disabled]="creating()"
+                (click)="createResume(template.id)">
+                <cv-template-card [template]="template" />
+              </button>
+            }
+          </div>
+        </section>
       } @else {
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           @for (resume of resumes(); track resume.id) {

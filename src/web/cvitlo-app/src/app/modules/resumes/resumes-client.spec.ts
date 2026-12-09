@@ -56,3 +56,35 @@ describe('ResumesClient single-field updates', () => {
     req.flush(null);
   });
 });
+
+describe('ResumesClient create', () => {
+  let client: ResumesClient;
+  let httpMock: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    client = TestBed.inject(ResumesClient);
+    httpMock = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => httpMock.verify());
+
+  it('leaves the template to the API default when none is chosen', () => {
+    client.create().subscribe();
+
+    const req = httpMock.expectOne(API_ROUTES.resumes.root);
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body.template).toBeUndefined();
+    req.flush({});
+  });
+
+  it('sends the chosen template', () => {
+    client.create('classic').subscribe();
+
+    const req = httpMock.expectOne(API_ROUTES.resumes.root);
+    expect(req.request.body).toEqual({ localization: 'en-us', template: 'classic' });
+    req.flush({});
+  });
+});

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { Dialog } from '@angular/cdk/dialog';
-import { LucideAngularModule, LucideIconProvider, LUCIDE_ICONS, BadgePlus } from 'lucide-angular';
+import { LucideAngularModule, LucideIconProvider, LUCIDE_ICONS, BadgePlus, CircleCheck } from 'lucide-angular';
 import { ResumesClient } from '../resumes-client';
 import { Resume } from '../resume-response';
 import { ResumeCard } from './resume-card/resume-card';
@@ -10,11 +10,13 @@ import { CvButton } from '../../../shared/components/cv-button/cv-button';
 import { CvSpinner } from '../../../shared/components/cv-spinner/cv-spinner';
 import { CvConfirmDialog } from '../../../shared/components/cv-confirm-dialog/cv-confirm-dialog';
 import { CvToast } from '../../../shared/components/cv-toast/cv-toast';
+import { CvTemplateCard } from '../../../shared/components/cv-template-card/cv-template-card';
+import { RESUME_TEMPLATES, ResumeTemplateId } from '../../../shared/utils/resume-templates';
 
 @Component({
   selector: 'app-catalog',
-  imports: [ResumeCard, LucideAngularModule, CvButton, CvSpinner, CvToast],
-  providers: [{ provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider({ BadgePlus }) }],
+  imports: [ResumeCard, LucideAngularModule, CvButton, CvSpinner, CvToast, CvTemplateCard],
+  providers: [{ provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider({ BadgePlus, CircleCheck }) }],
   templateUrl: './catalog.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -27,6 +29,9 @@ export class Catalog implements OnInit {
   readonly resumes = signal<Resume[]>([]);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly creating = signal(false);
+
+  protected readonly templates = RESUME_TEMPLATES;
 
   ngOnInit(): void {
     this.loadResumes();
@@ -46,10 +51,15 @@ export class Catalog implements OnInit {
     });
   }
 
-  createResume(): void {
-    this.client.create().subscribe({
+  // "New Resume" passes no template, so the API's default (Modern) applies.
+  createResume(template?: ResumeTemplateId): void {
+    this.creating.set(true);
+    this.client.create(template).subscribe({
       next: resume => this.router.navigate(['/resumes', resume.id]),
-      error: () => this.error.set('Failed to create resume.'),
+      error: () => {
+        this.creating.set(false);
+        this.error.set('Failed to create resume.');
+      },
     });
   }
 

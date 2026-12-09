@@ -1,0 +1,19 @@
+<div
+  class="template-card flex h-full flex-col gap-2 rounded-xl border-2 bg-card p-2 transition-colors group-hover:border-foreground"
+  [class.template-card--selected]="selected()"
+  [class.border-line]="!selected()"
+  [class.border-foreground]="selected()">
+  <img
+    [ngSrc]="template().thumbnail"
+    alt=""
+    width="210"
+    height="297"
+    class="h-auto w-full rounded-md ring-1 ring-line" />
+  <span class="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+    {{ template().name }}
+    @if (selected()) {
+      <lucide-icon name="circle-check" [size]="16" [strokeWidth]="2.2" class="ml-auto shrink-0" aria-hidden="true" />
+    }
+  </span>
+  <span class="text-xs text-muted-foreground">{{ template().description }}</span>
+</div>

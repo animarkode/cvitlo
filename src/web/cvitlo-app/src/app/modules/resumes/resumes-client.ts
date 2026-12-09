@@ -18,8 +18,9 @@ export class ResumesClient {
     return this.http.get<Resume>(API_ROUTES.resumes.byId(id));
   }
 
-  create(): Observable<Resume> {
-    return this.http.post<Resume>(API_ROUTES.resumes.root, { localization: 'en-us' });
+  // Without a template the API applies its default (Modern).
+  create(template?: ResumeTemplateId): Observable<Resume> {
+    return this.http.post<Resume>(API_ROUTES.resumes.root, { localization: 'en-us', template });
   }
 
   delete(id: string): Observable<void> {

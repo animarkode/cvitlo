@@ -1,18 +1,41 @@
-<div class="dotted-background relative overflow-hidden min-h-[calc(100vh-var(--navbar-height))] flex items-center">
-  <div class="max-w-5xl mx-auto px-6 py-24 relative z-10 text-center">
-    <h1 class="font-serif text-[2.25rem] font-extrabold leading-[1.1] text-foreground md:text-5xl lg:text-6xl">
-      Your next career move<br/>starts with a great CV
-    </h1>
+<div class="dotted-background relative overflow-hidden">
+  <div class="min-h-[calc(100vh-var(--navbar-height))] flex items-center">
+    <div class="max-w-5xl mx-auto px-6 py-24 relative z-10 text-center">
+      <h1 class="font-serif text-[2.25rem] font-extrabold leading-[1.1] text-foreground md:text-5xl lg:text-6xl">
+        Your next career move<br/>starts with a great CV
+      </h1>
 
-    <p class="text-lg text-gray-500 mt-6 mx-auto leading-relaxed">
-      Create a professional CV in minutes with <span class="font-sans font-bold text-foreground">cvitlo</span>
-    </p>
+      <p class="text-lg text-gray-500 mt-6 mx-auto leading-relaxed">
+        Create a professional CV in minutes with <span class="font-sans font-bold text-foreground">cvitlo</span>
+      </p>
 
-    <div class="mt-10">
-      <a [routerLink]="link"
-         class="inline-block px-8 py-3.5 rounded-full bg-primary text-gray-900 font-semibold text-lg transition-all duration-200 hover:brightness-[0.92] hover:shadow-lg hover:shadow-primary/30 hover:scale-105">
-        Build your CV for free
-      </a>
+      <div class="mt-10">
+        <a [routerLink]="link"
+           class="inline-block px-8 py-3.5 rounded-full bg-primary text-gray-900 font-semibold text-lg transition-all duration-200 hover:brightness-[0.92] hover:shadow-lg hover:shadow-primary/30 hover:scale-105">
+          Build your CV for free
+        </a>
+      </div>
     </div>
   </div>
+
+  <section class="relative z-10 max-w-3xl mx-auto px-6 pb-24 text-center" aria-labelledby="templates-heading">
+    <h2 id="templates-heading" class="font-serif text-[1.75rem] font-bold text-foreground md:text-4xl">
+      Two looks, one click apart
+    </h2>
+    <p class="text-lg text-gray-500 mt-4 leading-relaxed">
+      Start with either template and switch whenever you like. Your content stays the same.
+    </p>
+
+    <ul class="mt-10 grid grid-cols-1 gap-6 text-left sm:grid-cols-2 list-none p-0">
+      @for (template of templates; track template.id) {
+        <li>
+          <a
+            [routerLink]="link"
+            class="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <cv-template-card [template]="template" />
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
 </div>
