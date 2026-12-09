@@ -1,4 +1,5 @@
 using System.Net;
+using Cvitlo.Documents.PublicApi.Resumes;
 using Cvitlo.Resumes.Application.Features.Resumes.CreateResume;
 using Cvitlo.Resumes.Application.IntegrationTests.Features.Shared;
 using Cvitlo.Common.Testing.Http;
@@ -27,6 +28,35 @@ public class CreateResumeTests(WebApp app) : TestBase
         response.Id.ShouldNotBe(Guid.Empty);
         response.Localization.ShouldBe("en-us");
         response.CreatedAt.ShouldBe(DateTimeOffset.UtcNow, TimeSpan.FromMinutes(1));
+        response.Template.ShouldBe(ResumeTemplates.Default);
+    }
+
+    [Fact]
+    public async Task CreateResume_KnownTemplate_ShouldStoreIt()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var accessToken = await ResumesTestHelper.SignInAsFirstUserAsync(app, ct);
+
+        var (httpResponse, response) = await app.Client
+            .WithAuthToken(accessToken)
+            .POSTAsync<CreateResumeEndpoint, CreateResumeRequest, CreateResumeResponse>(
+                new CreateResumeRequest("en-us", ResumeTemplates.Classic));
+
+        httpResponse.StatusCode.ShouldBe(HttpStatusCode.OK);
+        response.Template.ShouldBe(ResumeTemplates.Classic);
+    }
+
+    [Fact]
+    public async Task CreateResume_UnknownTemplate_ShouldReturnBadRequest()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var accessToken = await ResumesTestHelper.SignInAsFirstUserAsync(app, ct);
+
+        var httpResponse = await app.Client
+            .WithAuthToken(accessToken)
+            .POSTAsync<CreateResumeEndpoint, CreateResumeRequest>(new CreateResumeRequest("en-us", "unknown"));
+
+        httpResponse.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
     }
 
     [Fact]

@@ -1,5 +1,4 @@
 using ErrorOr;
-using Cvitlo.Documents.PublicApi.Resumes;
 using Cvitlo.Resumes.Domain.Entities;
 using Cvitlo.Resumes.Infrastructure.Database;
 using FastEndpoints;
@@ -17,7 +16,7 @@ public class CreateResumeCommandHandler(ResumesDbContext dbContext)
             UserId = command.UserId,
             CreatedAt = DateTimeOffset.UtcNow,
             Localization = command.Localization,
-            Template = ResumeTemplates.Default
+            Template = command.Template
         };
 
         dbContext.Resumes.Add(resume);
