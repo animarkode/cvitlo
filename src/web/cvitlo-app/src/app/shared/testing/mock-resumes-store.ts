@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { vi } from 'vitest';
-import { ResumeTemplateId } from '../../modules/resumes/resume-response';
+import { ResumeTemplateId } from '../utils/resume-templates';
 import { NoticeVariant, PreviewStatus, ResumesStore, SaveStatus, SectionBulkRequest, SyncErrorKind } from '../../modules/resumes/resumes-store';
 
 export function mockResumesStore(): Partial<ResumesStore> {

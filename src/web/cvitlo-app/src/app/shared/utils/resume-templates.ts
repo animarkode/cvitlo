@@ -1,13 +1,15 @@
-import { ResumeTemplateId } from '../../resume-response';
+/** Template ids the API accepts; `modern` is what a resume gets when none is chosen. */
+export type ResumeTemplateId = 'modern' | 'classic';
 
-export interface TemplateOption {
+/** A template as the template cards and the preview's template menu show it. */
+export interface ResumeTemplateOption {
   id: ResumeTemplateId;
   name: string;
   thumbnail: string;
   description: string;
 }
 
-export const TEMPLATE_OPTIONS: readonly TemplateOption[] = [
+export const RESUME_TEMPLATES: readonly ResumeTemplateOption[] = [
   {
     id: 'modern',
     name: 'Modern',

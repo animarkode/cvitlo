@@ -41,9 +41,9 @@
     </div>
 
     <div
-      class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 py-[5px] px-2 glass-surface rounded-full"
-      role="group"
-      aria-label="Page navigation">
+      data-testid="preview-toolbar"
+      class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 py-[5px] px-2 glass-surface rounded-full">
+    <div class="flex items-center gap-1" role="group" aria-label="Page navigation">
       <button
         type="button"
         class="size-[26px] rounded-full border-0 bg-transparent flex items-center justify-center cursor-pointer text-base leading-none text-muted-foreground dark:text-foreground transition-[background-color,color] duration-[120ms] hover:enabled:bg-foreground/10 dark:hover:enabled:bg-muted hover:enabled:text-foreground disabled:opacity-35 disabled:cursor-not-allowed"
@@ -61,6 +61,9 @@
         (click)="next()">
         <lucide-icon name="chevron-right" [size]="16" [strokeWidth]="2.2" aria-hidden="true" />
       </button>
+    </div>
+      <span class="h-4 w-px bg-line mx-0.5" aria-hidden="true"></span>
+      <app-template-menu />
     </div>
 
     <!-- Covers the mounted canvases until PDF.js has promoted the first real frame. -->

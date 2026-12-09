@@ -15,10 +15,11 @@ import type * as PdfJs from 'pdfjs-dist';
 import { LucideAngularModule } from 'lucide-angular';
 import { ResumesStore } from '../../resumes-store';
 import { PDFJS_LOADER } from './pdfjs-loader';
+import { TemplateMenu } from '../template-menu/template-menu';
 
 @Component({
   selector: 'app-preview',
-  imports: [LucideAngularModule],
+  imports: [LucideAngularModule, TemplateMenu],
   templateUrl: './preview.html',
   styleUrl: './preview.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

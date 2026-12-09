@@ -1,0 +1,40 @@
+<button
+  #trigger
+  type="button"
+  data-testid="template-menu-trigger"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="triggerLabel()"
+  [title]="triggerLabel()"
+  class="size-[26px] rounded-full border-0 bg-transparent flex items-center justify-center cursor-pointer text-muted-foreground dark:text-foreground transition-[background-color,color] duration-[120ms] hover:bg-foreground/10 dark:hover:bg-muted hover:text-foreground aria-expanded:bg-foreground/10 aria-expanded:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  (click)="toggle()">
+  <lucide-icon name="layout-template" [size]="15" [strokeWidth]="2.2" aria-hidden="true" />
+</button>
+
+<ul
+  class="glass-surface template-menu absolute z-30 w-[220px] list-none p-2 rounded-xl"
+  [class.open]="open()"
+  role="menu"
+  aria-label="Resume template">
+  @for (template of templates; track template.id) {
+    <li role="none">
+      <button
+        type="button"
+        role="menuitemradio"
+        [attr.aria-checked]="store.template() === template.id"
+        class="flex w-full items-center gap-3 p-1.5 rounded-lg text-left text-sm text-foreground cursor-pointer transition-colors hover:bg-brand-yellow hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        (click)="select(template.id)">
+        <img
+          [ngSrc]="template.thumbnail"
+          alt=""
+          width="36"
+          height="51"
+          class="h-[51px] w-9 shrink-0 rounded ring-1 ring-line bg-white" />
+        <span class="font-medium">{{ template.name }}</span>
+        @if (store.template() === template.id) {
+          <lucide-icon name="circle-check" [size]="15" [strokeWidth]="2" class="ml-auto shrink-0" aria-hidden="true" />
+        }
+      </button>
+    </li>
+  }
+</ul>

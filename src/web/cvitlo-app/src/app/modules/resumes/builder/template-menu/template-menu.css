@@ -1,0 +1,26 @@
+/* Opens upward: the trigger sits in the toolbar pinned to the bottom of the preview. */
+.template-menu {
+  bottom: 100%;
+  right: -0.5rem;
+  margin-bottom: 0.875rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.96);
+  transform-origin: bottom right;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease,
+    transform 180ms ease;
+}
+
+.template-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-menu {
+    transition: opacity 180ms ease, visibility 180ms ease;
+  }
+}

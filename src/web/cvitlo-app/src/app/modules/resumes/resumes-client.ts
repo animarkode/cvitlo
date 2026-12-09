@@ -3,7 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { API_ROUTES } from '../../core/routes/api-routes';
-import { Resume, ResumeTemplateId } from './resume-response';
+import { Resume } from './resume-response';
+import { ResumeTemplateId } from '../../shared/utils/resume-templates';
 
 @Injectable({ providedIn: 'root' })
 export class ResumesClient {
