@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
-import { LUCIDE_ICONS, LucideIconProvider, ChevronLeft, ChevronRight, LayoutTemplate, CircleCheck } from 'lucide-angular';
+import { LUCIDE_ICONS, LucideIconProvider, ChevronLeft, ChevronRight } from 'lucide-angular';
 import { Preview } from './preview';
 import { PDFJS_LOADER } from './pdfjs-loader';
 import { PreviewStatus, ResumesStore } from '../../resumes-store';
@@ -138,7 +138,7 @@ describe('Preview', () => {
         {
           provide: LUCIDE_ICONS,
           multi: true,
-          useValue: new LucideIconProvider({ ChevronLeft, ChevronRight, LayoutTemplate, CircleCheck }),
+          useValue: new LucideIconProvider({ ChevronLeft, ChevronRight }),
         },
       ],
     }).compileComponents();
@@ -156,17 +156,8 @@ describe('Preview', () => {
     preview.set(new Blob(['pdf-bytes'], { type: 'application/pdf' }));
     fixture.detectChanges();
 
-    const toolbar = fixture.nativeElement.querySelector('[data-testid="preview-toolbar"]');
-    expect(toolbar.classList.contains('glass-surface')).toBe(true);
-    expect(toolbar.querySelector('[aria-label="Page navigation"]')).not.toBeNull();
-  });
-
-  it('puts the template menu in the preview toolbar', () => {
-    preview.set(new Blob(['pdf-bytes'], { type: 'application/pdf' }));
-    fixture.detectChanges();
-
-    const toolbar = fixture.nativeElement.querySelector('[data-testid="preview-toolbar"]');
-    expect(toolbar.querySelector('app-template-menu [aria-haspopup="menu"]')).not.toBeNull();
+    const nav = fixture.nativeElement.querySelector('[aria-label="Page navigation"]');
+    expect(nav.classList.contains('glass-surface')).toBe(true);
   });
 
   it('uses a visible light-theme hover fill and foreground arrows in dark mode', () => {

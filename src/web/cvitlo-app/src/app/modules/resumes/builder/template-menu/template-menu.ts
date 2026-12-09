@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   inject,
+  input,
   OnInit,
   signal,
   viewChild,
@@ -28,6 +29,9 @@ export class TemplateMenu implements OnInit {
   private readonly document = inject(DOCUMENT);
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   protected readonly store = inject(ResumesStore);
+
+  // Opens away from the island, as the language menu does: left beside the preview, up from the bottom bar.
+  readonly placement = input<'left' | 'top'>('left');
 
   protected readonly templates = RESUME_TEMPLATES;
   protected readonly open = signal(false);

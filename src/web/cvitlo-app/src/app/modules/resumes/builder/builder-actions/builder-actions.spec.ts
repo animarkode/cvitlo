@@ -3,6 +3,7 @@ import { signal } from '@angular/core';
 import {
   LUCIDE_ICONS,
   LucideIconProvider,
+  LayoutTemplate,
   Check,
   CircleAlert,
   CircleCheck,
@@ -53,7 +54,7 @@ describe('BuilderActions', () => {
         {
           provide: LUCIDE_ICONS,
           multi: true,
-          useValue: new LucideIconProvider({ Check, CircleAlert, CircleCheck, Download, Globe }),
+          useValue: new LucideIconProvider({ Check, CircleAlert, CircleCheck, Download, Globe, LayoutTemplate }),
         },
       ],
     }).compileComponents();
@@ -130,6 +131,17 @@ describe('BuilderActions', () => {
       const menu = fixture.nativeElement.querySelector('.lang-menu') as HTMLElement;
       expect(menu.classList.contains('lang-menu--top')).toBe(true);
       expect(menu.classList.contains('lang-menu--left')).toBe(false);
+    });
+
+    it('opens the template menu left by default and upward when horizontal', () => {
+      const menu = (): HTMLElement => fixture.nativeElement.querySelector('.template-menu');
+      expect(menu().classList.contains('template-menu--left')).toBe(true);
+
+      fixture.componentRef.setInput('orientation', 'horizontal');
+      fixture.detectChanges();
+
+      expect(menu().classList.contains('template-menu--top')).toBe(true);
+      expect(menu().classList.contains('template-menu--left')).toBe(false);
     });
 
     it('keeps an accessible group name in both orientations', () => {

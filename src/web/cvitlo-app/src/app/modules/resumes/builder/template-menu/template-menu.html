@@ -6,13 +6,17 @@
   [attr.aria-expanded]="open()"
   [attr.aria-label]="triggerLabel()"
   [title]="triggerLabel()"
-  class="size-[26px] rounded-full border-0 bg-transparent flex items-center justify-center cursor-pointer text-muted-foreground dark:text-foreground transition-[background-color,color] duration-[120ms] hover:bg-foreground/10 dark:hover:bg-muted hover:text-foreground aria-expanded:bg-foreground/10 aria-expanded:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  class="flex size-9 max-md:size-11 items-center justify-center bg-muted text-foreground ring-1 ring-inset ring-line cursor-pointer transition-[border-radius] duration-200 ease-out hover:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  [class.rounded-full]="!open()"
+  [class.rounded-xl]="open()"
   (click)="toggle()">
-  <lucide-icon name="layout-template" [size]="15" [strokeWidth]="2.2" aria-hidden="true" />
+  <lucide-icon name="layout-template" [size]="18" [strokeWidth]="2" aria-hidden="true" />
 </button>
 
 <ul
-  class="glass-surface template-menu absolute z-30 w-[220px] list-none p-2 rounded-xl"
+  class="glass-surface template-menu absolute z-30 w-[200px] list-none p-2 rounded-xl"
+  [class.template-menu--left]="placement() === 'left'"
+  [class.template-menu--top]="placement() === 'top'"
   [class.open]="open()"
   role="menu"
   aria-label="Resume template">

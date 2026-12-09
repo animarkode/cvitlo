@@ -10,12 +10,13 @@ import {
 import { LucideAngularModule } from 'lucide-angular';
 import { ResumesStore } from '../../resumes-store';
 import { Localization } from '../localization/localization';
+import { TemplateMenu } from '../template-menu/template-menu';
 
 export type ActionsOrientation = 'vertical' | 'horizontal';
 
 @Component({
   selector: 'app-builder-actions',
-  imports: [LucideAngularModule, Localization],
+  imports: [LucideAngularModule, Localization, TemplateMenu],
   templateUrl: './builder-actions.html',
   styleUrl: './builder-actions.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,7 +31,7 @@ export class BuilderActions {
 
   readonly orientation = input<ActionsOrientation>('vertical');
 
-  // The dropdown opens away from the island: left beside the preview, up from the bottom bar.
+  // The dropdowns open away from the island: left beside the preview, up from the bottom bar.
   protected readonly menuPlacement = computed(() =>
     this.orientation() === 'vertical' ? ('left' as const) : ('top' as const),
   );
