@@ -33,6 +33,7 @@ public class CreateSkillTests(WebApp app) : TestBase
         response.ResumeId.ShouldBe(resume.Id);
         response.Name.ShouldBe(request.Name);
         response.Level.ShouldBe(request.Level);
+        response.Category.ShouldBe(request.Category);
     }
 
     [Fact]

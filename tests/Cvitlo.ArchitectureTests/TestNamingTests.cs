@@ -11,7 +11,7 @@ public partial class TestNamingTests
         "AppHostModelTests", "CvitloArchitectureTests", "LayerTests", "ModuleBoundaryTests",
         "ProjectReferenceTests", "SharedKernelTests", "MigrationModelTests", "RealmSecurityTests",
         "ResumesRateLimitingCoverageTests", "EndpointRateLimitingCoverageTests",
-        "RateLimitPolicyRegistrationTests", "TemplateStringsTests", "SecurityHeadersTests", "TestNamingTests",
+        "RateLimitPolicyRegistrationTests", "TemplateStringsTests", "DbConstantsTests", "SecurityHeadersTests", "TestNamingTests",
     };
 
     [GeneratedRegex(@"^[A-Z][A-Za-z0-9]*_([A-Z0-9][A-Za-z0-9]*_)?Should[A-Z][A-Za-z0-9]*$", RegexOptions.ExplicitCapture, matchTimeoutMilliseconds: 1000)]

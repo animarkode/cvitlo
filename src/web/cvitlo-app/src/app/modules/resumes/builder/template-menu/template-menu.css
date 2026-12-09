@@ -1,0 +1,45 @@
+/* Placement and motion mirror the language menu (localization.css); the glass look comes from .glass-surface,
+   which only blurs the page when no ancestor has a backdrop-filter of its own. */
+.template-menu {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease,
+    transform 180ms ease;
+}
+
+.template-menu--left {
+  right: 100%;
+  top: 50%;
+  margin-right: 0.625rem;
+  transform: translateY(-50%) translateX(6px) scale(0.96);
+  transform-origin: right center;
+}
+
+.template-menu--left.open {
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+.template-menu--top {
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 0.625rem;
+  transform: translateY(6px) scale(0.96);
+  transform-origin: bottom right;
+}
+
+.template-menu--top.open {
+  transform: translateY(0) scale(1);
+}
+
+.template-menu.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-menu {
+    transition: opacity 180ms ease, visibility 180ms ease;
+  }
+}

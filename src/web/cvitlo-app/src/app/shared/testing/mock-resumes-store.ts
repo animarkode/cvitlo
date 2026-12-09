@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { vi } from 'vitest';
+import { ResumeTemplateId } from '../utils/resume-templates';
 import { NoticeVariant, PreviewStatus, ResumesStore, SaveStatus, SectionBulkRequest, SyncErrorKind } from '../../modules/resumes/resumes-store';
 
 export function mockResumesStore(): Partial<ResumesStore> {
@@ -23,6 +24,7 @@ export function mockResumesStore(): Partial<ResumesStore> {
     summary: signal(''),
     hobbies: signal(''),
     localization: signal(''),
+    template: signal<ResumeTemplateId>('modern'),
     educations: signal([]),
     experiences: signal([]),
     skills: signal([]),
@@ -43,6 +45,7 @@ export function mockResumesStore(): Partial<ResumesStore> {
     updateSummary: vi.fn(),
     updateHobbies: vi.fn(),
     updateLocalization: vi.fn(),
+    updateTemplate: vi.fn(),
     addEducation: vi.fn(),
     updateEducation: vi.fn(),
     deleteEducation: vi.fn(),

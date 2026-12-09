@@ -17,10 +17,10 @@ public class ValidSkillData : IEnumerable<TheoryDataRow<CreateSkillRequest>>
         }
 
         yield return new TheoryDataRow<CreateSkillRequest>(
-            new CreateSkillRequest(Guid.Empty, null, null));
+            new CreateSkillRequest(Guid.Empty, null, null, null));
 
         yield return new TheoryDataRow<CreateSkillRequest>(
-            new CreateSkillRequest(Guid.Empty, string.Empty, string.Empty));
+            new CreateSkillRequest(Guid.Empty, string.Empty, string.Empty, string.Empty));
     }
 
     IEnumerator IEnumerable.GetEnumerator()

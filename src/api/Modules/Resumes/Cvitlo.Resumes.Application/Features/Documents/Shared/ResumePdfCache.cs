@@ -2,6 +2,8 @@ using ErrorOr;
 using Cvitlo.Documents.PublicApi;
 using Cvitlo.Documents.PublicApi.Resumes;
 using Cvitlo.Resumes.Application.Caching;
+using Cvitlo.Resumes.Infrastructure.Database;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -16,8 +18,27 @@ public class ResumePdfCache(
 {
     public async Task<ErrorOr<ResumePdf>> GetOrRenderAsync(Guid userId, Guid resumeId, CancellationToken ct)
     {
+        // The key carries the template so a switch never serves the previous template's PDF.
+        string? templateId;
+        await using (var keyScope = scopeFactory.CreateAsyncScope())
+        {
+            templateId = await keyScope.ServiceProvider.GetRequiredService<ResumesDbContext>().Resumes
+                .AsNoTracking()
+                .Where(r => r.Id == resumeId && r.UserId == userId)
+                .Select(r => r.Template)
+                .FirstOrDefaultAsync(ct);
+        }
+
+        if (templateId is null)
+        {
+            return Error.NotFound("Resume.NotFound", $"Resume with id '{resumeId}' was not found");
+        }
+
+        // A row can outlive its template's renderer; render it with the default instead of failing.
+        templateId = ResumeTemplates.IsKnown(templateId) ? templateId : ResumeTemplates.Default;
+
         var pdf = await cache.GetOrCreateAsync(
-            ResumesCacheKeys.Pdf(userId, resumeId, ResumeTemplate.First, documentsModuleApi.TemplateVersion(ResumeTemplate.First)),
+            ResumesCacheKeys.Pdf(userId, resumeId, templateId, documentsModuleApi.TemplateVersion(templateId)),
             async cacheCt =>
             {
                 // HybridCache shares this factory across concurrent callers, so it owns its scope and calls
@@ -32,8 +53,8 @@ public class ResumePdfCache(
                 }
 
                 var resume = result.Value;
-                var stream = await scope.ServiceProvider.GetRequiredService<IDocumentsModuleApi>().RenderResumeToPdfAsync(
-                    resume.ToDocument(), ResumeTemplate.First, cacheCt);
+                var stream = await scope.ServiceProvider.GetRequiredService<IDocumentsModuleApi>().RenderResumeAsync(
+                    resume.ToDocument(), templateId, DocumentFormat.Pdf, cacheCt);
 
                 await using var _ = stream;
                 using var buffer = new MemoryStream();

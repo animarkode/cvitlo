@@ -28,6 +28,7 @@ public class CreateSkillCommandHandler(ResumesDbContext dbContext)
             ResumeId = command.ResumeId,
             Name = command.Name,
             Level = command.Level,
+            Category = command.Category,
             Order = (maxOrder ?? -1) + 1
         };
 

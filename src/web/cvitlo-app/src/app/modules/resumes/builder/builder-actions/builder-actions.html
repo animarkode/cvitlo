@@ -43,6 +43,8 @@
 <!-- Never leaves the DOM, only its text changes, so the terminal state is announced once. -->
 <span class="sr-only" role="status" aria-live="polite">{{ saveAnnouncement() }}</span>
 
+<app-template-menu [placement]="menuPlacement()" />
+
 <app-localization [placement]="menuPlacement()" />
 
 <!-- Enabled without a cached preview: the store renders one on demand. -->

@@ -56,4 +56,16 @@
     <data name="DrivingLicense" xml:space="preserve">
         <value>Driving license</value>
     </data>
+    <data name="TechnicalSkillsAndProjects" xml:space="preserve">
+        <value>Technical Skills &amp; Projects</value>
+    </data>
+    <data name="Certifications" xml:space="preserve">
+        <value>Certifications</value>
+    </data>
+    <data name="OtherSkills" xml:space="preserve">
+        <value>Other</value>
+    </data>
+    <data name="Present" xml:space="preserve">
+        <value>Present</value>
+    </data>
 </root>

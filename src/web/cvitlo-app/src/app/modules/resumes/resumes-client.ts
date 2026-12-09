@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { API_ROUTES } from '../../core/routes/api-routes';
 import { Resume } from './resume-response';
+import { ResumeTemplateId } from '../../shared/utils/resume-templates';
 
 @Injectable({ providedIn: 'root' })
 export class ResumesClient {
@@ -17,8 +18,9 @@ export class ResumesClient {
     return this.http.get<Resume>(API_ROUTES.resumes.byId(id));
   }
 
-  create(): Observable<Resume> {
-    return this.http.post<Resume>(API_ROUTES.resumes.root, { localization: 'en-us' });
+  // Without a template the API applies its default (Modern).
+  create(template?: ResumeTemplateId): Observable<Resume> {
+    return this.http.post<Resume>(API_ROUTES.resumes.root, { localization: 'en-us', template });
   }
 
   delete(id: string): Observable<void> {
@@ -49,5 +51,9 @@ export class ResumesClient {
 
   updateLocalization(id: string, value: string): Observable<void> {
     return this.http.put<void>(API_ROUTES.resumes.localization(id), { localization: value });
+  }
+
+  updateTemplate(id: string, value: ResumeTemplateId): Observable<void> {
+    return this.http.put<void>(API_ROUTES.resumes.template(id), { template: value });
   }
 }

@@ -1,3 +1,4 @@
+import { ResumeTemplateId } from '../../shared/utils/resume-templates';
 import { Person } from './builder/person/person-response';
 import { Education } from './builder/education/education-response';
 import { Experience } from './builder/experience/experience-response';
@@ -7,6 +8,7 @@ import { Link } from './builder/link/link-response';
 import { Course } from './builder/course/course-response';
 import { Project } from './builder/project/project-response';
 
+
 export interface Resume {
   id: string;
   createdAt: string;
@@ -14,6 +16,7 @@ export interface Resume {
   title: string | null;
   summary: string;
   localization: string;
+  template: ResumeTemplateId;
   hobbies: string;
   experience: Experience[];
   educations: Education[];

@@ -32,7 +32,7 @@ public static class ResumeDocumentMapper
                 Description = e.Description
             }).ToList(),
             Links = resume.Links.Select(l => new LinkDocument { Label = l.Label, Uri = l.Uri }).ToList(),
-            Skills = resume.Skills.Select(s => new SkillDocument { Name = s.Name }).ToList(),
+            Skills = resume.Skills.Select(s => new SkillDocument { Name = s.Name, Category = s.Category, Level = s.Level }).ToList(),
             Languages = resume.Languages.Select(l => new LanguageDocument { Name = l.Name, Level = l.Level }).ToList(),
             Courses = resume.Courses.Select(c => new CourseDocument
             {

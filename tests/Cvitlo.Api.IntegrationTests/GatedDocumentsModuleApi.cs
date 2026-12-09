@@ -17,14 +17,18 @@ public sealed class GatedDocumentsModuleApi : IDocumentsModuleApi
 
     public Task Entered => _entered?.Task ?? Task.CompletedTask;
 
-    public async Task<Stream> RenderResumeToPdfAsync(ResumeDocument resume, ResumeTemplate template, CancellationToken ct)
+    public async Task<Stream> RenderResumeAsync(
+        ResumeDocument resume,
+        string templateId,
+        DocumentFormat format,
+        CancellationToken ct)
     {
         await PassGateAsync(ct);
 
         return new MemoryStream(StubPdf);
     }
 
-    public string TemplateVersion(ResumeTemplate template) => "stub";
+    public string TemplateVersion(string templateId) => "stub";
 
     private async Task PassGateAsync(CancellationToken ct)
     {

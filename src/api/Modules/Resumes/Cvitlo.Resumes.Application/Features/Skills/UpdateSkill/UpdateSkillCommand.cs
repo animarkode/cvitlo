@@ -7,4 +7,5 @@ public record UpdateSkillCommand(
     Guid Id,
     Guid ResumeId,
     string? Name,
-    string? Level) : ICommand<ErrorOr<bool>>;
+    string? Level,
+    string? Category) : ICommand<ErrorOr<bool>>;

@@ -7,6 +7,7 @@ import { ResumesClient } from '../resumes-client';
 import { CvConfirmDialog } from '../../../shared/components/cv-confirm-dialog/cv-confirm-dialog';
 import { Resume } from '../resume-response';
 import { toastHarness } from '../../../shared/testing/toast-harness';
+import { expectNoAxeViolations } from '../../../shared/testing/axe';
 
 const mockResume: Resume = {
   id: 'r1',
@@ -15,6 +16,7 @@ const mockResume: Resume = {
   title: null,
   summary: '',
   localization: 'en-us',
+  template: 'modern',
   hobbies: '',
   experience: [],
   educations: [],
@@ -102,7 +104,51 @@ describe('Catalog', () => {
       mockClient.create.mockReturnValue(throwError(() => new Error('network')));
       component.createResume();
       expect(component.error()).toBe('Failed to create resume.');
+      expect(component.creating()).toBe(false);
     });
+
+    it('creates with the API default template when none is chosen', () => {
+      mockClient.create.mockReturnValue(of({ id: 'new' }));
+      component.createResume();
+      expect(mockClient.create).toHaveBeenCalledWith(undefined);
+    });
+  });
+
+  describe('empty state', () => {
+    let empty: ComponentFixture<Catalog>;
+
+    beforeEach(async () => {
+      mockClient.getAll.mockReturnValue(of([]));
+      empty = TestBed.createComponent(Catalog);
+      await empty.whenStable();
+      empty.detectChanges();
+    });
+
+    afterEach(() => empty.destroy());
+
+    function choices(): HTMLButtonElement[] {
+      return Array.from(empty.nativeElement.querySelectorAll('[data-testid="create-with-template"]'));
+    }
+
+    it('offers every template for the first resume', () => {
+      expect(choices().map(c => c.getAttribute('aria-label'))).toEqual([
+        'Create a resume with the Modern template',
+        'Create a resume with the Classic template',
+      ]);
+    });
+
+    it('creates the first resume with the chosen template and opens it', () => {
+      mockClient.create.mockReturnValue(of({ id: 'new' }));
+
+      choices()[1].click();
+
+      expect(mockClient.create).toHaveBeenCalledWith('classic');
+      expect(mockRouter.navigate).toHaveBeenCalledWith(['/resumes', 'new']);
+    });
+
+    it('has no AXE violations', async () => {
+      await expectNoAxeViolations(empty);
+    }, 20_000);
   });
 
   describe('deleteResume', () => {

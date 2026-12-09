@@ -20,7 +20,7 @@ public class UpdateSkillTests(WebApp app) : TestBase
     {
         var httpResponse = await app.Client
             .PUTAsync<UpdateSkillEndpoint, UpdateSkillRequest>(
-                new UpdateSkillRequest(Guid.NewGuid(), Guid.NewGuid(), "Name", "B2"));
+                new UpdateSkillRequest(Guid.NewGuid(), Guid.NewGuid(), "Name", "Beginner", "Programming"));
 
         httpResponse.StatusCode.ShouldBe(HttpStatusCode.Unauthorized);
     }
@@ -41,7 +41,7 @@ public class UpdateSkillTests(WebApp app) : TestBase
         var updated = new CreateSkillRequestFaker(resume.Id, seed: 42001).Generate();
         var updateRequest = new UpdateSkillRequest(
             skillResponse.Id, resume.Id,
-            updated.Name, updated.Level);
+            updated.Name, updated.Level, updated.Category);
 
         var updateResponse = await app.Client
             .WithAuthToken(accessToken)
@@ -56,6 +56,7 @@ public class UpdateSkillTests(WebApp app) : TestBase
 
         getResponse.Name.ShouldBe(updated.Name);
         getResponse.Level.ShouldBe(updated.Level);
+        getResponse.Category.ShouldBe(updated.Category);
     }
 
     [Fact]
@@ -69,7 +70,7 @@ public class UpdateSkillTests(WebApp app) : TestBase
         var httpResponse = await app.Client
             .WithAuthToken(accessToken)
             .PUTAsync<UpdateSkillEndpoint, UpdateSkillRequest>(
-                new UpdateSkillRequest(Guid.NewGuid(), resume.Id, skill.Name, skill.Level));
+                new UpdateSkillRequest(Guid.NewGuid(), resume.Id, skill.Name, skill.Level, skill.Category));
 
         httpResponse.StatusCode.ShouldBe(HttpStatusCode.NotFound);
     }
@@ -93,7 +94,7 @@ public class UpdateSkillTests(WebApp app) : TestBase
         var httpResponse = await app.Client
             .WithAuthToken(userBToken)
             .PUTAsync<UpdateSkillEndpoint, UpdateSkillRequest>(
-                new UpdateSkillRequest(skillResponse.Id, resume.Id, updated.Name, updated.Level));
+                new UpdateSkillRequest(skillResponse.Id, resume.Id, updated.Name, updated.Level, updated.Category));
 
         httpResponse.StatusCode.ShouldBe(HttpStatusCode.Forbidden);
     }
@@ -138,7 +139,7 @@ public class UpdateSkillTests(WebApp app) : TestBase
         var httpResponse = await app.Client
             .WithAuthToken(userBToken)
             .PUTAsync<UpdateSkillEndpoint, UpdateSkillRequest>(
-                new UpdateSkillRequest(item.Id, resumeB.Id, changed.Name, changed.Level));
+                new UpdateSkillRequest(item.Id, resumeB.Id, changed.Name, changed.Level, changed.Category));
 
         httpResponse.StatusCode.ShouldBe(HttpStatusCode.NotFound);
 

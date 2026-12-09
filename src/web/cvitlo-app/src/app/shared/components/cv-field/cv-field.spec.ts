@@ -5,7 +5,7 @@ import { CvField } from './cv-field';
 
 @Component({
   template: `<cv-field [formControl]="ctrl" [label]="label" [type]="type"
-                       [placeholder]="placeholder" [hint]="hint" />`,
+                       [placeholder]="placeholder" [hint]="hint" [maxLength]="maxLength" />`,
   imports: [CvField, ReactiveFormsModule],
 })
 class TestHost {
@@ -14,6 +14,7 @@ class TestHost {
   type: 'text' | 'email' | 'tel' | 'url' | 'number' = 'text';
   placeholder = 'e.g. Frontend Developer';
   hint = '';
+  maxLength: number | null = null;
 }
 
 describe('CvField', () => {
@@ -134,5 +135,18 @@ describe('CvField', () => {
     expect(hintEl.textContent?.trim()).toBe("Where you're based");
     expect(hintEl.id).toBeTruthy();
     expect(input.getAttribute('aria-describedby')).toBe(hintEl.id);
+  });
+
+  it('should not cap the input length by default', () => {
+    hostFixture.detectChanges();
+    const input = hostFixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.getAttribute('maxlength')).toBeNull();
+  });
+
+  it('should cap the input length when maxLength is set', () => {
+    host.maxLength = 100;
+    hostFixture.detectChanges();
+    const input = hostFixture.nativeElement.querySelector('input') as HTMLInputElement;
+    expect(input.getAttribute('maxlength')).toBe('100');
   });
 });

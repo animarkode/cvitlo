@@ -24,4 +24,16 @@ describe('Home', () => {
     const hrefs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('/resumes');
   });
+
+  it('shows every template, each leading to the resumes', () => {
+    const fixture = TestBed.createComponent(Home);
+    fixture.detectChanges();
+
+    const cards = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('li a'));
+    expect(cards.map(a => a.textContent)).toEqual([
+      expect.stringContaining('Modern'),
+      expect.stringContaining('Classic'),
+    ]);
+    expect(cards.every(a => a.getAttribute('href') === '/resumes')).toBe(true);
+  });
 });

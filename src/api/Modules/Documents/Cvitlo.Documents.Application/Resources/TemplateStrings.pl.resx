@@ -48,4 +48,16 @@
     <data name="DrivingLicense" xml:space="preserve">
         <value>Prawo jazdy</value>
     </data>
+    <data name="TechnicalSkillsAndProjects" xml:space="preserve">
+        <value>Umiejętności techniczne i projekty</value>
+    </data>
+    <data name="Certifications" xml:space="preserve">
+        <value>Certyfikaty</value>
+    </data>
+    <data name="OtherSkills" xml:space="preserve">
+        <value>Inne</value>
+    </data>
+    <data name="Present" xml:space="preserve">
+        <value>Obecnie</value>
+    </data>
 </root>

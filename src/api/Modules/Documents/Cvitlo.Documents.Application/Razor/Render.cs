@@ -1,3 +1,4 @@
+using System.Globalization;
 using Cvitlo.Documents.Application.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -14,10 +15,22 @@ public class Render(HtmlRenderer htmlRenderer, PlaywrightService playwrightServi
     {
         var html = await htmlRenderer.Dispatcher.InvokeAsync(async () =>
         {
-            var htmlRootComponent =
-                await htmlRenderer.RenderComponentAsync<TComponent>(ParameterView.FromDictionary(parameters.ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal)));
+            // Templates set the resume's culture while rendering; restore it so it cannot reach the next render.
+            var culture = CultureInfo.CurrentCulture;
+            var uiCulture = CultureInfo.CurrentUICulture;
 
-            return htmlRootComponent.ToHtmlString();
+            try
+            {
+                var htmlRootComponent =
+                    await htmlRenderer.RenderComponentAsync<TComponent>(ParameterView.FromDictionary(parameters.ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal)));
+
+                return htmlRootComponent.ToHtmlString();
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = culture;
+                CultureInfo.CurrentUICulture = uiCulture;
+            }
         });
 
         return html;

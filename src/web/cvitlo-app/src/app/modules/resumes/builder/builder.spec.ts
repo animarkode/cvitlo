@@ -65,6 +65,7 @@ describe('Builder', () => {
     hobbies: signal(''),
     summary: signal(''),
     localization: signal(''),
+    template: signal<'modern' | 'classic'>('modern'),
     preview: signal(null),
     previewRevision: signal<number | null>(null),
     previewGeneration: signal<number | null>(null),

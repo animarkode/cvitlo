@@ -22,7 +22,7 @@ user-scoped:
 
 - `resumes:{build}:user:{userId}:list`
 - `resumes:{build}:user:{userId}:resume:{resumeId}`
-- `resumes:{build}:user:{userId}:pdf:{resumeId}:{templateName}:{templateBuild}`
+- `resumes:{build}:user:{userId}:pdf:{resumeId}:{templateId}:{templateBuild}`
 
 `{build}` and `{templateBuild}` are the `ModuleVersionId` (MVID) of the Resumes assembly and the
 document template's assembly. Every build or deploy therefore gets fresh keys — a shape change to a

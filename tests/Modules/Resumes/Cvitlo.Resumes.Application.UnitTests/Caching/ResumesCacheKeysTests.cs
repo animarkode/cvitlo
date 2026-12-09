@@ -7,14 +7,14 @@ namespace Cvitlo.Resumes.Application.UnitTests.Caching;
 public class ResumesCacheKeysTests
 {
     [Fact]
-    public void Pdf_WithTemplate_ShouldLowercaseTemplateSegmentAndAppendVersion()
+    public void Pdf_WithTemplate_ShouldAppendTemplateIdAndVersion()
     {
         var userId = Guid.NewGuid();
         var resumeId = Guid.NewGuid();
 
-        var key = ResumesCacheKeys.Pdf(userId, resumeId, ResumeTemplate.First, "v1");
+        var key = ResumesCacheKeys.Pdf(userId, resumeId, ResumeTemplates.Modern, "v1");
 
-        key.ShouldEndWith($":user:{userId}:pdf:{resumeId}:first:v1");
+        key.ShouldEndWith($":user:{userId}:pdf:{resumeId}:modern:v1");
     }
 
     [Fact]
@@ -23,8 +23,8 @@ public class ResumesCacheKeysTests
         var userId = Guid.NewGuid();
         var resumeId = Guid.NewGuid();
 
-        var first = ResumesCacheKeys.Pdf(userId, resumeId, ResumeTemplate.First, "v1");
-        var second = ResumesCacheKeys.Pdf(userId, resumeId, ResumeTemplate.First, "v2");
+        var first = ResumesCacheKeys.Pdf(userId, resumeId, ResumeTemplates.Modern, "v1");
+        var second = ResumesCacheKeys.Pdf(userId, resumeId, ResumeTemplates.Modern, "v2");
 
         string.Equals(first, second, StringComparison.Ordinal).ShouldBeFalse();
     }

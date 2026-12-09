@@ -13,6 +13,8 @@ using Cvitlo.Resumes.Domain.Entities;
 using Cvitlo.Common.Testing.Http;
 using FastEndpoints;
 using FastEndpoints.Testing;
+using Cvitlo.Resumes.Infrastructure.Database;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 using Shouldly;
@@ -151,13 +153,71 @@ public class ResumePdfCacheTests(WebApp app) : TestBase
         AssertRenderCount(2);
     }
 
-    private void AssertRenderCount(int expectedCount)
+    [Fact]
+    public async Task DownloadDocument_AfterTemplateSwitch_ShouldRenderWithTheNewTemplate()
+    {
+        app.Services.GetRequiredService<IDocumentsModuleApi>().ClearReceivedCalls();
+        var ct = TestContext.Current.CancellationToken;
+        var accessToken = await ResumesTestHelper.SignInAsFirstUserAsync(app, ct);
+        var resume = await ResumesTestHelper.CreateResumeAsync(app.Client, accessToken, ct: ct);
+
+        await app.Client
+            .WithAuthToken(accessToken)
+            .POSTAsync<CreatePersonEndpoint, CreatePersonRequest, CreatePersonResponse>(
+                new CreatePersonRequestFaker(resume.Id).Generate());
+
+        await app.Client
+            .WithAuthToken(accessToken)
+            .GETAsync<DownloadDocumentEndpoint, DocumentRequest>(new DocumentRequest(resume.Id));
+
+        // Written past the interceptor on purpose: only the template segment of the key can tell the entries apart.
+        await using (var scope = app.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<ResumesDbContext>().Resumes
+                .Where(r => r.Id == resume.Id)
+                .ExecuteUpdateAsync(s => s.SetProperty(r => r.Template, ResumeTemplates.Classic), ct);
+        }
+
+        var secondResponse = await app.Client
+            .WithAuthToken(accessToken)
+            .GETAsync<DownloadDocumentEndpoint, DocumentRequest>(new DocumentRequest(resume.Id));
+
+        secondResponse.StatusCode.ShouldBe(HttpStatusCode.OK);
+        AssertRenderCount(1, ResumeTemplates.Modern);
+        AssertRenderCount(1, ResumeTemplates.Classic);
+    }
+
+    [Fact]
+    public async Task DownloadDocument_StoredUnknownTemplate_ShouldRenderTheDefault()
+    {
+        app.Services.GetRequiredService<IDocumentsModuleApi>().ClearReceivedCalls();
+        var ct = TestContext.Current.CancellationToken;
+        var accessToken = await ResumesTestHelper.SignInAsFirstUserAsync(app, ct);
+        var resume = await ResumesTestHelper.CreateResumeAsync(app.Client, accessToken, ct: ct);
+
+        await using (var scope = app.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<ResumesDbContext>().Resumes
+                .Where(r => r.Id == resume.Id)
+                .ExecuteUpdateAsync(s => s.SetProperty(r => r.Template, "retired"), ct);
+        }
+
+        var response = await app.Client
+            .WithAuthToken(accessToken)
+            .GETAsync<DownloadDocumentEndpoint, DocumentRequest>(new DocumentRequest(resume.Id));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        AssertRenderCount(1, ResumeTemplates.Default);
+    }
+
+    private void AssertRenderCount(int expectedCount, string templateId = ResumeTemplates.Modern)
     {
         var documentsModuleApi = app.Services.GetRequiredService<IDocumentsModuleApi>();
 
-        _ = documentsModuleApi.Received(expectedCount).RenderResumeToPdfAsync(
+        _ = documentsModuleApi.Received(expectedCount).RenderResumeAsync(
             Arg.Any<ResumeDocument>(),
-            ResumeTemplate.First,
+            templateId,
+            DocumentFormat.Pdf,
             Arg.Any<CancellationToken>());
     }
 }

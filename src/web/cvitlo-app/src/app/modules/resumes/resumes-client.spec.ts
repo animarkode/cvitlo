@@ -46,4 +46,45 @@ describe('ResumesClient single-field updates', () => {
     expect(req.request.body).toEqual({ localization: 'en-us' });
     req.flush(null);
   });
+
+  it('updateTemplate PUTs the template to its resource', () => {
+    client.updateTemplate(id, 'classic').subscribe();
+
+    const req = httpMock.expectOne(API_ROUTES.resumes.template(id));
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual({ template: 'classic' });
+    req.flush(null);
+  });
+});
+
+describe('ResumesClient create', () => {
+  let client: ResumesClient;
+  let httpMock: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    client = TestBed.inject(ResumesClient);
+    httpMock = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => httpMock.verify());
+
+  it('leaves the template to the API default when none is chosen', () => {
+    client.create().subscribe();
+
+    const req = httpMock.expectOne(API_ROUTES.resumes.root);
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body.template).toBeUndefined();
+    req.flush({});
+  });
+
+  it('sends the chosen template', () => {
+    client.create('classic').subscribe();
+
+    const req = httpMock.expectOne(API_ROUTES.resumes.root);
+    expect(req.request.body).toEqual({ localization: 'en-us', template: 'classic' });
+    req.flush({});
+  });
 });

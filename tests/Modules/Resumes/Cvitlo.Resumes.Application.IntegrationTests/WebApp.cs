@@ -39,13 +39,14 @@ public class WebApp : CvitloWebApp
             var documentsModuleApiMock = Substitute.For<IDocumentsModuleApi>();
 
             documentsModuleApiMock
-                .RenderResumeToPdfAsync(
+                .RenderResumeAsync(
                     Arg.Any<ResumeDocument>(),
-                    ResumeTemplate.First,
+                    Arg.Any<string>(),
+                    DocumentFormat.Pdf,
                     Arg.Any<CancellationToken>())
                 .Returns(_ => new MemoryStream(new byte[] { 0x25, 0x50, 0x44, 0x46 }));
 
-            documentsModuleApiMock.TemplateVersion(ResumeTemplate.First).Returns("test-version");
+            documentsModuleApiMock.TemplateVersion(Arg.Any<string>()).Returns("test-version");
 
             services.AddScoped<IDocumentsModuleApi>(_ => documentsModuleApiMock);
         });

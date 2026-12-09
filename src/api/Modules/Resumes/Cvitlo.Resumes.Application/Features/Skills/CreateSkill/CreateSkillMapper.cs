@@ -7,7 +7,8 @@ public static class CreateSkillMapper
         return new CreateSkillCommand(
             request.ResumeId,
             request.Name,
-            request.Level);
+            request.Level,
+            request.Category);
     }
 
     public static CreateSkillResponse MapToResponse(this Domain.Entities.Skill skill)
@@ -17,6 +18,7 @@ public static class CreateSkillMapper
             skill.ResumeId,
             skill.Name,
             skill.Level,
+            skill.Category,
             skill.Order);
     }
 }

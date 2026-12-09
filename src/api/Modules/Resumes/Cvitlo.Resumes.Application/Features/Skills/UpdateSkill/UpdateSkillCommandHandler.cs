@@ -20,6 +20,7 @@ public class UpdateSkillCommandHandler(ResumesDbContext dbContext)
 
         skill.Name = command.Name;
         skill.Level = command.Level;
+        skill.Category = command.Category;
 
         await dbContext.SaveChangesAsync(ct);
 

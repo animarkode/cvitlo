@@ -15,7 +15,8 @@ public class CreateResumeCommandHandler(ResumesDbContext dbContext)
             Id = Guid.NewGuid(),
             UserId = command.UserId,
             CreatedAt = DateTimeOffset.UtcNow,
-            Localization = command.Localization
+            Localization = command.Localization,
+            Template = command.Template
         };
 
         dbContext.Resumes.Add(resume);

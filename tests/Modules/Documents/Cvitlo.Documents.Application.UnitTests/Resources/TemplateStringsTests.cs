@@ -19,7 +19,7 @@ public class TemplateStringsTests
 
         var translated = ReadStrings(CultureInfo.GetCultureInfo(name));
 
-        invariantKeys.Count.ShouldBe(11);
+        invariantKeys.Count.ShouldBe(15);
         translated.Keys.ShouldBe(invariantKeys, ignoreOrder: true);
         translated.Values.ShouldAllBe(value => !string.IsNullOrWhiteSpace(value));
     }

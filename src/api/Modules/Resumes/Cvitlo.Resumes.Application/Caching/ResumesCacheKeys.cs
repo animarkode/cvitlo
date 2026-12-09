@@ -1,5 +1,3 @@
-using Cvitlo.Documents.PublicApi.Resumes;
-
 namespace Cvitlo.Resumes.Application.Caching;
 
 // Scheme and invalidation: docs/decisions/caching.md.
@@ -18,17 +16,10 @@ public static class ResumesCacheKeys
         return $"resumes:{Build}:user:{userId}:resume:{resumeId}";
     }
 
-    public static string Pdf(Guid userId, Guid resumeId, ResumeTemplate template, string templateVersion)
+    public static string Pdf(Guid userId, Guid resumeId, string templateId, string templateVersion)
     {
-        return $"resumes:{Build}:user:{userId}:pdf:{resumeId}:{TemplateSegment(template)}:{templateVersion}";
+        return $"resumes:{Build}:user:{userId}:pdf:{resumeId}:{templateId}:{templateVersion}";
     }
-
-    // Spelled out instead of derived from the enum name, so renaming a member does not move its cache keys.
-    private static string TemplateSegment(ResumeTemplate template) => template switch
-    {
-        ResumeTemplate.First => "first",
-        _ => throw new ArgumentOutOfRangeException(nameof(template), template, null)
-    };
 
     public static string ResumeTag(Guid resumeId)
     {
